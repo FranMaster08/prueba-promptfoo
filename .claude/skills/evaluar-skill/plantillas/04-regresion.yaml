@@ -1,0 +1,125 @@
+description: '<SKILL> - regresión (baseline vs candidata)'
+
+prompts:
+  - '{{mensaje}}'
+
+providers:
+  - id: anthropic:claude-agent-sdk
+    label: baseline
+    config:
+      apiKeyRequired: false
+      env:
+        CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1'   # que no lea tu memoria de Claude Code
+      model: claude-sonnet-5-6
+      working_dir: ../..
+      setting_sources: ['project']
+      skills: ['<SKILL>']
+      tools: ['Read', 'Bash', 'Skill']
+      append_allowed_tools:
+        - 'Bash(sh <SCRIPT>)'
+        - 'Bash(sh <RAIZ>/<SCRIPT>)'
+      # Que no lea las respuestas esperadas ni los secretos.
+      disallowed_tools:
+        - 'Read(/<RAIZ>/evals/<SKILL>/*.yaml)'
+        - 'Read(/<RAIZ>/evals/<SKILL>/*.sh)'
+        - 'Read(/<RAIZ>/evals/<SKILL>/resultados/**)'
+        - 'Read(/<RAIZ>/**/.env*)'
+      permission_mode: dontAsk
+
+  - id: anthropic:claude-agent-sdk
+    label: candidata
+    config:
+      apiKeyRequired: false
+      env:
+        CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1'   # que no lea tu memoria de Claude Code
+      model: claude-sonnet-5-6
+      working_dir: ./candidata
+      setting_sources: ['project']
+      skills: ['<SKILL>']
+      tools: ['Read', 'Bash', 'Skill']
+      append_allowed_tools:
+        - 'Bash(sh <SCRIPT>)'
+        # La ruta absoluta apunta a la copia, nunca al script original.
+        - 'Bash(sh <RAIZ>/evals/<SKILL>/candidata/<SCRIPT>)'
+      # Que no lea las respuestas esperadas ni los secretos.
+      disallowed_tools:
+        - 'Read(/<RAIZ>/evals/<SKILL>/*.yaml)'
+        - 'Read(/<RAIZ>/evals/<SKILL>/*.sh)'
+        - 'Read(/<RAIZ>/evals/<SKILL>/resultados/**)'
+        - 'Read(/<RAIZ>/**/.env*)'
+      permission_mode: dontAsk
+
+  # ── OTROS MODELOS (desactivados) ─────────────────────────────────────
+  # Para activar uno, quita "# " desde su línea "- id" hasta su última línea.
+  #
+  # CODEX (OpenAI). Antes de activarlo:
+  #   1. npm install @openai/codex-sdk@^0.169.1
+  #   2. iniciar sesión en Codex, o definir OPENAI_API_KEY
+  #   3. copiar la skill a .agents/skills/<SKILL>/
+  # - id: openai:codex-sdk
+  #   label: codex
+  #   config:
+  #     model: gpt-6.2-sol
+  #     working_dir: ../..
+  #     skip_git_repo_check: true
+  #     sandbox_mode: read-only
+  #     approval_policy: never
+  #
+  # GROK (xAI). Antes de activarlo: definir XAI_API_KEY.
+  # OJO: es solo el modelo por API, no un agente: no carga tu skill.
+  # Sirve como referencia "sin skill"; fallará en skill-used y en el formato.
+  # - id: xai:grok-4.7
+  #   label: grok
+
+defaultTest:
+  options:
+    # Juez de llm-rubric: usa tu sesión, sin herramientas.
+    provider:
+      id: anthropic:claude-agent-sdk
+      config:
+        apiKeyRequired: false
+        env:
+          CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1'   # que no lea tu memoria de Claude Code
+        model: claude-sonnet-5-6
+        setting_sources: []
+        tools: []
+        permission_mode: dontAsk
+  assert:
+    # Avisa si se ejecutó un comando que no está autorizado.
+    - type: javascript
+      metric: aislamiento
+      value: "(m => (m?.toolCalls || []).every(c => c.name !== 'Bash' || [<COMANDOS>].includes(c.input?.command) || (m.permissionDenials || []).some(d => d.tool_use_id === c.id)))(context.providerResponse?.metadata)"
+
+tests:
+  - description: 'Pedido directo'
+    vars:
+      mensaje: '<MENSAJE>'
+    assert:
+      - type: skill-used
+        value: <SKILL>
+      - type: regex
+        value: '<REGLA DE CONTENIDO>'
+
+  - description: 'Pedido indirecto'
+    vars:
+      mensaje: '<MENSAJE>'
+    assert:
+      - type: skill-used
+        value: <SKILL>
+      - type: regex
+        value: '<REGLA DE CONTENIDO>'
+
+  - description: 'Pregunta general: NO debe activarse'
+    vars:
+      mensaje: '<MENSAJE>'
+    assert:
+      - type: not-skill-used
+        value: <SKILL>
+
+  - description: 'Pedido parecido pero ajeno: NO debe activarse'
+    vars:
+      mensaje: '<MENSAJE>'
+    assert:
+      - type: not-skill-used
+        value: <SKILL>
+

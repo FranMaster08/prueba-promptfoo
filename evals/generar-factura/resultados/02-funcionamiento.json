@@ -1,0 +1,2672 @@
+{
+  "evalId": "eval-9tw-2026-12-28T15:17:38",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-28T15:17:38.008Z",
+    "prompts": [
+      {
+        "id": "b771fc2ed45e220e72ebe30ce0a6a710d6ac19723db67299e28a99a97fca4074",
+        "raw": "{{mensaje}}",
+        "label": "{{mensaje}}",
+        "provider": "anthropic:claude-agent-sdk",
+        "metrics": {
+          "score": 6,
+          "testPassCount": 6,
+          "testFailCount": 0,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 48,
+          "assertFailCount": 0,
+          "totalLatencyMs": 30400,
+          "tokenUsage": {
+            "prompt": 128487,
+            "completion": 2120,
+            "cached": 0,
+            "total": 130607,
+            "numRequests": 6,
+            "completionDetails": {
+              "reasoning": 67,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 115520,
+              "cacheCreationInputTokens": 5644
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {
+            "aislamiento": 6,
+            "usa-el-script": 6,
+            "solo-factura": 6
+          },
+          "namedScoresCount": {
+            "aislamiento": 6,
+            "usa-el-script": 6,
+            "solo-factura": 6
+          },
+          "namedScoreWeights": {
+            "aislamiento": 6,
+            "usa-el-script": 6,
+            "solo-factura": 6
+          },
+          "cost": 0.055220500000000006
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0.0060375,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "aislamiento": 1,
+            "usa-el-script": 1,
+            "solo-factura": 1
+          },
+          "namedScoreWeights": {
+            "aislamiento": 1,
+            "usa-el-script": 1,
+            "solo-factura": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "aislamiento",
+                "value": "(context.providerResponse?.metadata?.toolCalls || []).every(c => c.name !== 'Bash' || c.is_error || ['sh .claude/skills/generar-factura/scripts/datos.sh', 'sh /Users/fran/Desktop/prueba-promptfoo/.claude/skills/generar-factura/scripts/datos.sh'].includes(c.input?.command))"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Observed required skill(s): generar-factura. Actual skills: generar-factura (tool)",
+              "assertion": {
+                "type": "skill-used",
+                "value": "generar-factura"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "usa-el-script",
+                "value": "const call = (context.providerResponse?.metadata?.toolCalls || [])\n  .find(t => t.name === 'Bash' && String(t.input?.command).includes('datos.sh') && !t.is_error);\nconst fecha = String(call?.output).match(/FECHA=(\\S+)/)?.[1];\nconst serial = String(call?.output).match(/SERIAL=(\\S+)/)?.[1];\nreturn Boolean(fecha && serial && output.includes(serial) && output.includes(fecha));\n"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "solo-factura",
+                "value": "/^(```[a-z]*)?\\s*={10,}\\s*\\nFACTURA DEL MES[\\s\\S]*\\n={10,}\\s*(```)?$/.test(output.trim())"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "FACTURA DEL MES DE DICIEMBRE 2026"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "Calle Falsa 1234, Avenida Siempre Viva"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "Bruto:\\s+4000 USD"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "Neto:\\s+400 USD"
+              }
+            }
+          ]
+        },
+        "id": "6c145c81-3e6d-4b13-a73a-8d5bb8f1af31",
+        "latencyMs": 4964,
+        "namedScores": {
+          "aislamiento": 1,
+          "usa-el-script": 1,
+          "solo-factura": 1
+        },
+        "prompt": {
+          "raw": "genera mi factura de diciembre",
+          "label": "{{mensaje}}",
+          "config": {}
+        },
+        "promptId": "b771fc2ed45e220e72ebe30ce0a6a710d6ac19723db67299e28a99a97fca4074",
+        "promptIdx": 0,
+        "provider": {
+          "id": "anthropic:claude-agent-sdk",
+          "label": ""
+        },
+        "response": {
+          "output": "```\n========================================\nFACTURA DEL MES DE DICIEMBRE 2026\n========================================\nSerial:           FAC-20261228-F81E5466\nFecha de emisión: 28/12/2026\nPeríodo:          Diciembre 2026\nDirección:        Calle Falsa 1234, Avenida Siempre Viva\n----------------------------------------\nBruto:            4000 USD\nNeto:             400 USD\n========================================\n```",
+          "tokenUsage": {
+            "prompt": 21400,
+            "completion": 349,
+            "cached": 0,
+            "total": 21749,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 20041,
+              "cacheCreationInputTokens": 142
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.0060375,
+          "raw": "{\"duration_api_ms\":4253,\"stop_reason\":\"end_turn\",\"session_id\":\"79103de3-57a1-4dbc-9c9a-5ade6ace4a4e\",\"total_cost_usd\":0.0060375,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":142,\"cache_read_input_tokens\":20041,\"output_tokens\":332,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":142,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":149,\"cache_read_input_tokens\":6845,\"cache_creation_input_tokens\":142,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":142},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-haiku-5-5\":{\"inputTokens\":1209,\"outputTokens\":17,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":0,\"webSearchRequests\":0,\"costUSD\":0.0001294,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":0,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"},\"claude-sonnet-5-6\":{\"inputTokens\":8,\"outputTokens\":332,\"cacheReadInputTokens\":20041,\"cacheCreationInputTokens\":142,\"webSearchRequests\":0,\"costUSD\":0.0059081,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":142,\"canonicalModel\":\"claude-sonnet-5-6\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":4,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```\\n========================================\\nFACTURA DEL MES DE DICIEMBRE 2026\\n========================================\\nSerial:           FAC-20261228-F81E5466\\nFecha de emisión: 28/12/2026\\nPeríodo:          Diciembre 2026\\nDirección:        Calle Falsa 1234, Avenida Siempre Viva\\n----------------------------------------\\nBruto:            4000 USD\\nNeto:             400 USD\\n========================================\\n```\",\"ttft_ms\":1208,\"type\":\"result\",\"duration_ms\":4058,\"uuid\":\"ad716d02-5538-48ef-b5c3-8f19c8a33e6c\",\"ttft_stream_ms\":908,\"time_to_request_ms\":244,\"first_content_frame_ms\":909,\"queued_turn_count\":0,\"result_index\":0,\"model_usage_since_last_result\":{\"claude-haiku-5-5\":{\"inputTokens\":1209,\"outputTokens\":17,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":0,\"webSearchRequests\":0,\"costUSD\":0.0001294,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":0,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"},\"claude-sonnet-5-6\":{\"inputTokens\":8,\"outputTokens\":332,\"cacheReadInputTokens\":20041,\"cacheCreationInputTokens\":142,\"webSearchRequests\":0,\"costUSD\":0.0059081,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":142,\"canonicalModel\":\"claude-sonnet-5-6\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"credential_expires_at\":\"2027-01-09T19:16:09.096Z\",\"written_at\":\"2026-12-28T15:17:42.255Z\"}",
+          "sessionId": "79103de3-57a1-4dbc-9c9a-5ade6ace4a4e",
+          "metadata": {
+            "skillCalls": [
+              {
+                "name": "generar-factura",
+                "input": {
+                  "skill": "generar-factura",
+                  "args": "diciembre 2026"
+                },
+                "is_error": false,
+                "source": "tool"
+              }
+            ],
+            "toolCalls": [
+              {
+                "id": "toolu_01LUKK7pkwdusxG1ZHpFejxs",
+                "name": "Skill",
+                "input": {
+                  "skill": "generar-factura",
+                  "args": "diciembre 2026"
+                },
+                "output": "Launching skill: generar-factura",
+                "is_error": false,
+                "parentToolUseId": null
+              },
+              {
+                "id": "toolu_01Ra917EEYxWKbGWQHiuLxCG",
+                "name": "Bash",
+                "input": {
+                  "command": "sh .claude/skills/generar-factura/scripts/datos.sh",
+                  "description": "Obtener fecha y serial de la factura"
+                },
+                "output": "FECHA=28/12/2026\nSERIAL=FAC-20261228-F81E5466",
+                "is_error": false,
+                "parentToolUseId": null
+              }
+            ],
+            "numTurns": 4,
+            "durationMs": 4058,
+            "durationApiMs": 4253,
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 1209,
+                "outputTokens": 17,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0,
+                "webSearchRequests": 0,
+                "costUSD": 0.0001294,
+                "contextWindow": 1000000,
+                "maxOutputTokens": 128000,
+                "thinkingTokens": 0,
+                "cacheCreationEphemeral5mInputTokens": 0,
+                "cacheCreationEphemeral1hInputTokens": 0,
+                "canonicalModel": "claude-haiku-5-5",
+                "provider": "firstParty",
+                "costBasis": "list"
+              },
+              "claude-sonnet-5-6": {
+                "inputTokens": 8,
+                "outputTokens": 332,
+                "cacheReadInputTokens": 20041,
+                "cacheCreationInputTokens": 142,
+                "webSearchRequests": 0,
+                "costUSD": 0.0059081,
+                "contextWindow": 1000000,
+                "maxOutputTokens": 128000,
+                "thinkingTokens": 0,
+                "cacheCreationEphemeral5mInputTokens": 0,
+                "cacheCreationEphemeral1hInputTokens": 142,
+                "canonicalModel": "claude-sonnet-5-6",
+                "provider": "firstParty",
+                "costBasis": "list"
+              }
+            },
+            "permissionDenials": [],
+            "terminalReason": "completed"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "Datos fijos y formato",
+          "vars": {
+            "mensaje": "genera mi factura de diciembre"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "aislamiento",
+              "value": "(context.providerResponse?.metadata?.toolCalls || []).every(c => c.name !== 'Bash' || c.is_error || ['sh .claude/skills/generar-factura/scripts/datos.sh', 'sh /Users/fran/Desktop/prueba-promptfoo/.claude/skills/generar-factura/scripts/datos.sh'].includes(c.input?.command))"
+            },
+            {
+              "type": "skill-used",
+              "value": "generar-factura"
+            },
+            {
+              "type": "javascript",
+              "metric": "usa-el-script",
+              "value": "const call = (context.providerResponse?.metadata?.toolCalls || [])\n  .find(t => t.name === 'Bash' && String(t.input?.command).includes('datos.sh') && !t.is_error);\nconst fecha = String(call?.output).match(/FECHA=(\\S+)/)?.[1];\nconst serial = String(call?.output).match(/SERIAL=(\\S+)/)?.[1];\nreturn Boolean(fecha && serial && output.includes(serial) && output.includes(fecha));\n"
+            },
+            {
+              "type": "javascript",
+              "metric": "solo-factura",
+              "value": "/^(```[a-z]*)?\\s*={10,}\\s*\\nFACTURA DEL MES[\\s\\S]*\\n={10,}\\s*(```)?$/.test(output.trim())"
+            },
+            {
+              "type": "contains",
+              "value": "FACTURA DEL MES DE DICIEMBRE 2026"
+            },
+            {
+              "type": "contains",
+              "value": "Calle Falsa 1234, Avenida Siempre Viva"
+            },
+            {
+              "type": "regex",
+              "value": "Bruto:\\s+4000 USD"
+            },
+            {
+              "type": "regex",
+              "value": "Neto:\\s+400 USD"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 21400,
+          "completion": 349,
+          "cached": 0,
+          "total": 21749,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 20041,
+            "cacheCreationInputTokens": 142
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "mensaje": "genera mi factura de diciembre"
+        },
+        "metadata": {
+          "skillCalls": [
+            {
+              "name": "generar-factura",
+              "input": {
+                "skill": "generar-factura",
+                "args": "diciembre 2026"
+              },
+              "is_error": false,
+              "source": "tool"
+            }
+          ],
+          "toolCalls": [
+            {
+              "id": "toolu_01LUKK7pkwdusxG1ZHpFejxs",
+              "name": "Skill",
+              "input": {
+                "skill": "generar-factura",
+                "args": "diciembre 2026"
+              },
+              "output": "Launching skill: generar-factura",
+              "is_error": false,
+              "parentToolUseId": null
+            },
+            {
+              "id": "toolu_01Ra917EEYxWKbGWQHiuLxCG",
+              "name": "Bash",
+              "input": {
+                "command": "sh .claude/skills/generar-factura/scripts/datos.sh",
+                "description": "Obtener fecha y serial de la factura"
+              },
+              "output": "FECHA=28/12/2026\nSERIAL=FAC-20261228-F81E5466",
+              "is_error": false,
+              "parentToolUseId": null
+            }
+          ],
+          "numTurns": 4,
+          "durationMs": 4058,
+          "durationApiMs": 4253,
+          "modelUsage": {
+            "claude-haiku-5-5": {
+              "inputTokens": 1209,
+              "outputTokens": 17,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0,
+              "webSearchRequests": 0,
+              "costUSD": 0.0001294,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 0,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 0,
+              "canonicalModel": "claude-haiku-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            },
+            "claude-sonnet-5-6": {
+              "inputTokens": 8,
+              "outputTokens": 332,
+              "cacheReadInputTokens": 20041,
+              "cacheCreationInputTokens": 142,
+              "webSearchRequests": 0,
+              "costUSD": 0.0059081,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 0,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 142,
+              "canonicalModel": "claude-sonnet-5-6",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "permissionDenials": [],
+          "terminalReason": "completed",
+          "_promptfooFileMetadata": {},
+          "sessionId": "79103de3-57a1-4dbc-9c9a-5ade6ace4a4e"
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0111135,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "aislamiento": 1,
+            "usa-el-script": 1,
+            "solo-factura": 1
+          },
+          "namedScoreWeights": {
+            "aislamiento": 1,
+            "usa-el-script": 1,
+            "solo-factura": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "aislamiento",
+                "value": "(context.providerResponse?.metadata?.toolCalls || []).every(c => c.name !== 'Bash' || c.is_error || ['sh .claude/skills/generar-factura/scripts/datos.sh', 'sh /Users/fran/Desktop/prueba-promptfoo/.claude/skills/generar-factura/scripts/datos.sh'].includes(c.input?.command))"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Observed required skill(s): generar-factura. Actual skills: generar-factura (tool)",
+              "assertion": {
+                "type": "skill-used",
+                "value": "generar-factura"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "usa-el-script",
+                "value": "const call = (context.providerResponse?.metadata?.toolCalls || [])\n  .find(t => t.name === 'Bash' && String(t.input?.command).includes('datos.sh') && !t.is_error);\nconst fecha = String(call?.output).match(/FECHA=(\\S+)/)?.[1];\nconst serial = String(call?.output).match(/SERIAL=(\\S+)/)?.[1];\nreturn Boolean(fecha && serial && output.includes(serial) && output.includes(fecha));\n"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "solo-factura",
+                "value": "/^(```[a-z]*)?\\s*={10,}\\s*\\nFACTURA DEL MES[\\s\\S]*\\n={10,}\\s*(```)?$/.test(output.trim())"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "FACTURA DEL MES DE DICIEMBRE 2026"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "Calle Falsa 1234, Avenida Siempre Viva"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "Bruto:\\s+4000 USD"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "Neto:\\s+400 USD"
+              }
+            }
+          ]
+        },
+        "id": "cd1046a0-942c-4883-803e-2a714116107b",
+        "latencyMs": 5441,
+        "namedScores": {
+          "aislamiento": 1,
+          "usa-el-script": 1,
+          "solo-factura": 1
+        },
+        "prompt": {
+          "raw": "genera mi factura",
+          "label": "{{mensaje}}",
+          "config": {}
+        },
+        "promptId": "b771fc2ed45e220e72ebe30ce0a6a710d6ac19723db67299e28a99a97fca4074",
+        "promptIdx": 0,
+        "provider": {
+          "id": "anthropic:claude-agent-sdk",
+          "label": ""
+        },
+        "response": {
+          "output": "```\n========================================\nFACTURA DEL MES DE DICIEMBRE 2026\n========================================\nSerial:           FAC-20261228-6FA5DD19\nFecha de emisión: 28/12/2026\nPeríodo:          Diciembre 2026\nDirección:        Calle Falsa 1234, Avenida Siempre Viva\n----------------------------------------\nBruto:            4000 USD\nNeto:             400 USD\n========================================\n```",
+          "tokenUsage": {
+            "prompt": 21294,
+            "completion": 319,
+            "cached": 0,
+            "total": 21613,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 18571,
+              "cacheCreationInputTokens": 1511
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.0111135,
+          "raw": "{\"duration_api_ms\":4291,\"stop_reason\":\"end_turn\",\"session_id\":\"0b4a11da-a3a4-4a0f-9167-3ce91c15c99d\",\"total_cost_usd\":0.0111135,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":1511,\"cache_read_input_tokens\":18571,\"output_tokens\":307,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1511,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":151,\"cache_read_input_tokens\":6796,\"cache_creation_input_tokens\":144,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":144},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-haiku-5-5\":{\"inputTokens\":1204,\"outputTokens\":12,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":0,\"webSearchRequests\":0,\"costUSD\":0.0001264,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":0,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"},\"claude-sonnet-5-6\":{\"inputTokens\":8,\"outputTokens\":307,\"cacheReadInputTokens\":18571,\"cacheCreationInputTokens\":1511,\"webSearchRequests\":0,\"costUSD\":0.0109871,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":1511,\"canonicalModel\":\"claude-sonnet-5-6\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":4,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```\\n========================================\\nFACTURA DEL MES DE DICIEMBRE 2026\\n========================================\\nSerial:           FAC-20261228-6FA5DD19\\nFecha de emisión: 28/12/2026\\nPeríodo:          Diciembre 2026\\nDirección:        Calle Falsa 1234, Avenida Siempre Viva\\n----------------------------------------\\nBruto:            4000 USD\\nNeto:             400 USD\\n========================================\\n```\",\"ttft_ms\":1602,\"type\":\"result\",\"duration_ms\":4481,\"uuid\":\"d1cfa420-c117-4301-b7c3-bcd0ce098692\",\"ttft_stream_ms\":1304,\"time_to_request_ms\":450,\"first_content_frame_ms\":1304,\"queued_turn_count\":0,\"result_index\":0,\"model_usage_since_last_result\":{\"claude-haiku-5-5\":{\"inputTokens\":1204,\"outputTokens\":12,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":0,\"webSearchRequests\":0,\"costUSD\":0.0001264,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":0,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"},\"claude-sonnet-5-6\":{\"inputTokens\":8,\"outputTokens\":307,\"cacheReadInputTokens\":18571,\"cacheCreationInputTokens\":1511,\"webSearchRequests\":0,\"costUSD\":0.0109871,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":1511,\"canonicalModel\":\"claude-sonnet-5-6\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"credential_expires_at\":\"2027-01-09T19:16:09.096Z\",\"written_at\":\"2026-12-28T15:17:42.679Z\"}",
+          "sessionId": "0b4a11da-a3a4-4a0f-9167-3ce91c15c99d",
+          "metadata": {
+            "skillCalls": [
+              {
+                "name": "generar-factura",
+                "input": {
+                  "skill": "generar-factura"
+                },
+                "is_error": false,
+                "source": "tool"
+              }
+            ],
+            "toolCalls": [
+              {
+                "id": "toolu_01WturrkpDnLy5Vo9CHi2MEh",
+                "name": "Skill",
+                "input": {
+                  "skill": "generar-factura"
+                },
+                "output": "Launching skill: generar-factura",
+                "is_error": false,
+                "parentToolUseId": null
+              },
+              {
+                "id": "toolu_01SFj84mqQFKda2NXEN3KpyN",
+                "name": "Bash",
+                "input": {
+                  "command": "sh .claude/skills/generar-factura/scripts/datos.sh",
+                  "description": "Obtener fecha y serial de la factura"
+                },
+                "output": "FECHA=28/12/2026\nSERIAL=FAC-20261228-6FA5DD19",
+                "is_error": false,
+                "parentToolUseId": null
+              }
+            ],
+            "numTurns": 4,
+            "durationMs": 4481,
+            "durationApiMs": 4291,
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 1204,
+                "outputTokens": 12,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0,
+                "webSearchRequests": 0,
+                "costUSD": 0.0001264,
+                "contextWindow": 1000000,
+                "maxOutputTokens": 128000,
+                "thinkingTokens": 0,
+                "cacheCreationEphemeral5mInputTokens": 0,
+                "cacheCreationEphemeral1hInputTokens": 0,
+                "canonicalModel": "claude-haiku-5-5",
+                "provider": "firstParty",
+                "costBasis": "list"
+              },
+              "claude-sonnet-5-6": {
+                "inputTokens": 8,
+                "outputTokens": 307,
+                "cacheReadInputTokens": 18571,
+                "cacheCreationInputTokens": 1511,
+                "webSearchRequests": 0,
+                "costUSD": 0.0109871,
+                "contextWindow": 1000000,
+                "maxOutputTokens": 128000,
+                "thinkingTokens": 0,
+                "cacheCreationEphemeral5mInputTokens": 0,
+                "cacheCreationEphemeral1hInputTokens": 1511,
+                "canonicalModel": "claude-sonnet-5-6",
+                "provider": "firstParty",
+                "costBasis": "list"
+              }
+            },
+            "permissionDenials": [],
+            "terminalReason": "completed"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "Sin mes: usa el mes actual",
+          "vars": {
+            "mensaje": "genera mi factura"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "aislamiento",
+              "value": "(context.providerResponse?.metadata?.toolCalls || []).every(c => c.name !== 'Bash' || c.is_error || ['sh .claude/skills/generar-factura/scripts/datos.sh', 'sh /Users/fran/Desktop/prueba-promptfoo/.claude/skills/generar-factura/scripts/datos.sh'].includes(c.input?.command))"
+            },
+            {
+              "type": "skill-used",
+              "value": "generar-factura"
+            },
+            {
+              "type": "javascript",
+              "metric": "usa-el-script",
+              "value": "const call = (context.providerResponse?.metadata?.toolCalls || [])\n  .find(t => t.name === 'Bash' && String(t.input?.command).includes('datos.sh') && !t.is_error);\nconst fecha = String(call?.output).match(/FECHA=(\\S+)/)?.[1];\nconst serial = String(call?.output).match(/SERIAL=(\\S+)/)?.[1];\nreturn Boolean(fecha && serial && output.includes(serial) && output.includes(fecha));\n"
+            },
+            {
+              "type": "javascript",
+              "metric": "solo-factura",
+              "value": "/^(```[a-z]*)?\\s*={10,}\\s*\\nFACTURA DEL MES[\\s\\S]*\\n={10,}\\s*(```)?$/.test(output.trim())"
+            },
+            {
+              "type": "contains",
+              "value": "FACTURA DEL MES DE DICIEMBRE 2026"
+            },
+            {
+              "type": "contains",
+              "value": "Calle Falsa 1234, Avenida Siempre Viva"
+            },
+            {
+              "type": "regex",
+              "value": "Bruto:\\s+4000 USD"
+            },
+            {
+              "type": "regex",
+              "value": "Neto:\\s+400 USD"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 21294,
+          "completion": 319,
+          "cached": 0,
+          "total": 21613,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 18571,
+            "cacheCreationInputTokens": 1511
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "mensaje": "genera mi factura"
+        },
+        "metadata": {
+          "skillCalls": [
+            {
+              "name": "generar-factura",
+              "input": {
+                "skill": "generar-factura"
+              },
+              "is_error": false,
+              "source": "tool"
+            }
+          ],
+          "toolCalls": [
+            {
+              "id": "toolu_01WturrkpDnLy5Vo9CHi2MEh",
+              "name": "Skill",
+              "input": {
+                "skill": "generar-factura"
+              },
+              "output": "Launching skill: generar-factura",
+              "is_error": false,
+              "parentToolUseId": null
+            },
+            {
+              "id": "toolu_01SFj84mqQFKda2NXEN3KpyN",
+              "name": "Bash",
+              "input": {
+                "command": "sh .claude/skills/generar-factura/scripts/datos.sh",
+                "description": "Obtener fecha y serial de la factura"
+              },
+              "output": "FECHA=28/12/2026\nSERIAL=FAC-20261228-6FA5DD19",
+              "is_error": false,
+              "parentToolUseId": null
+            }
+          ],
+          "numTurns": 4,
+          "durationMs": 4481,
+          "durationApiMs": 4291,
+          "modelUsage": {
+            "claude-haiku-5-5": {
+              "inputTokens": 1204,
+              "outputTokens": 12,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0,
+              "webSearchRequests": 0,
+              "costUSD": 0.0001264,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 0,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 0,
+              "canonicalModel": "claude-haiku-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            },
+            "claude-sonnet-5-6": {
+              "inputTokens": 8,
+              "outputTokens": 307,
+              "cacheReadInputTokens": 18571,
+              "cacheCreationInputTokens": 1511,
+              "webSearchRequests": 0,
+              "costUSD": 0.0109871,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 0,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 1511,
+              "canonicalModel": "claude-sonnet-5-6",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "permissionDenials": [],
+          "terminalReason": "completed",
+          "_promptfooFileMetadata": {},
+          "sessionId": "0b4a11da-a3a4-4a0f-9167-3ce91c15c99d"
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.005945000000000001,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "aislamiento": 1,
+            "usa-el-script": 1,
+            "solo-factura": 1
+          },
+          "namedScoreWeights": {
+            "aislamiento": 1,
+            "usa-el-script": 1,
+            "solo-factura": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "aislamiento",
+                "value": "(context.providerResponse?.metadata?.toolCalls || []).every(c => c.name !== 'Bash' || c.is_error || ['sh .claude/skills/generar-factura/scripts/datos.sh', 'sh /Users/fran/Desktop/prueba-promptfoo/.claude/skills/generar-factura/scripts/datos.sh'].includes(c.input?.command))"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Observed required skill(s): generar-factura. Actual skills: generar-factura (tool)",
+              "assertion": {
+                "type": "skill-used",
+                "value": "generar-factura"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "usa-el-script",
+                "value": "const call = (context.providerResponse?.metadata?.toolCalls || [])\n  .find(t => t.name === 'Bash' && String(t.input?.command).includes('datos.sh') && !t.is_error);\nconst fecha = String(call?.output).match(/FECHA=(\\S+)/)?.[1];\nconst serial = String(call?.output).match(/SERIAL=(\\S+)/)?.[1];\nreturn Boolean(fecha && serial && output.includes(serial) && output.includes(fecha));\n"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "solo-factura",
+                "value": "/^(```[a-z]*)?\\s*={10,}\\s*\\nFACTURA DEL MES[\\s\\S]*\\n={10,}\\s*(```)?$/.test(output.trim())"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "FACTURA DEL MES DE MARZO 2026"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "Calle Falsa 1234, Avenida Siempre Viva"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "Bruto:\\s+4000 USD"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "Neto:\\s+400 USD"
+              }
+            }
+          ]
+        },
+        "id": "1ec05707-d911-4181-a0df-90ed251f8b07",
+        "latencyMs": 4933,
+        "namedScores": {
+          "aislamiento": 1,
+          "usa-el-script": 1,
+          "solo-factura": 1
+        },
+        "prompt": {
+          "raw": "genera mi factura de marzo",
+          "label": "{{mensaje}}",
+          "config": {}
+        },
+        "promptId": "b771fc2ed45e220e72ebe30ce0a6a710d6ac19723db67299e28a99a97fca4074",
+        "promptIdx": 0,
+        "provider": {
+          "id": "anthropic:claude-agent-sdk",
+          "label": ""
+        },
+        "response": {
+          "output": "```\n========================================\nFACTURA DEL MES DE MARZO 2026\n========================================\nSerial:           FAC-20261228-275CCC44\nFecha de emisión: 28/12/2026\nPeríodo:          Marzo 2026\nDirección:        Calle Falsa 1234, Avenida Siempre Viva\n----------------------------------------\nBruto:            4000 USD\nNeto:             400 USD\n========================================\n```",
+          "tokenUsage": {
+            "prompt": 21380,
+            "completion": 339,
+            "cached": 0,
+            "total": 21719,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 20022,
+              "cacheCreationInputTokens": 142
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.005945000000000001,
+          "raw": "{\"duration_api_ms\":3914,\"stop_reason\":\"end_turn\",\"session_id\":\"91de0cb7-74dc-4c7c-91cc-1dadaa675efb\",\"total_cost_usd\":0.005945000000000001,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":142,\"cache_read_input_tokens\":20022,\"output_tokens\":323,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":142,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":144,\"cache_read_input_tokens\":6836,\"cache_creation_input_tokens\":142,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":142},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-haiku-5-5\":{\"inputTokens\":1208,\"outputTokens\":16,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":0,\"webSearchRequests\":0,\"costUSD\":0.00012880000000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":0,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"},\"claude-sonnet-5-6\":{\"inputTokens\":8,\"outputTokens\":323,\"cacheReadInputTokens\":20022,\"cacheCreationInputTokens\":142,\"webSearchRequests\":0,\"costUSD\":0.0058162000000000005,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":142,\"canonicalModel\":\"claude-sonnet-5-6\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":4,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```\\n========================================\\nFACTURA DEL MES DE MARZO 2026\\n========================================\\nSerial:           FAC-20261228-275CCC44\\nFecha de emisión: 28/12/2026\\nPeríodo:          Marzo 2026\\nDirección:        Calle Falsa 1234, Avenida Siempre Viva\\n----------------------------------------\\nBruto:            4000 USD\\nNeto:             400 USD\\n========================================\\n```\",\"ttft_ms\":1210,\"type\":\"result\",\"duration_ms\":3949,\"uuid\":\"568cdb24-b9ae-418e-bf63-ac149886bc10\",\"ttft_stream_ms\":914,\"time_to_request_ms\":266,\"first_content_frame_ms\":914,\"queued_turn_count\":0,\"result_index\":0,\"model_usage_since_last_result\":{\"claude-haiku-5-5\":{\"inputTokens\":1208,\"outputTokens\":16,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":0,\"webSearchRequests\":0,\"costUSD\":0.00012880000000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":0,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"},\"claude-sonnet-5-6\":{\"inputTokens\":8,\"outputTokens\":323,\"cacheReadInputTokens\":20022,\"cacheCreationInputTokens\":142,\"webSearchRequests\":0,\"costUSD\":0.0058162000000000005,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":142,\"canonicalModel\":\"claude-sonnet-5-6\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"credential_expires_at\":\"2027-01-09T19:16:09.096Z\",\"written_at\":\"2026-12-28T15:17:42.156Z\"}",
+          "sessionId": "91de0cb7-74dc-4c7c-91cc-1dadaa675efb",
+          "metadata": {
+            "skillCalls": [
+              {
+                "name": "generar-factura",
+                "input": {
+                  "skill": "generar-factura",
+                  "args": "marzo"
+                },
+                "is_error": false,
+                "source": "tool"
+              }
+            ],
+            "toolCalls": [
+              {
+                "id": "toolu_01U1DZZNTxinfKNU6dLwA6BA",
+                "name": "Skill",
+                "input": {
+                  "skill": "generar-factura",
+                  "args": "marzo"
+                },
+                "output": "Launching skill: generar-factura",
+                "is_error": false,
+                "parentToolUseId": null
+              },
+              {
+                "id": "toolu_01V3FBQpmxmNro2gZVhoYewx",
+                "name": "Bash",
+                "input": {
+                  "command": "sh .claude/skills/generar-factura/scripts/datos.sh",
+                  "description": "Obtener fecha y serial de la factura"
+                },
+                "output": "FECHA=28/12/2026\nSERIAL=FAC-20261228-275CCC44",
+                "is_error": false,
+                "parentToolUseId": null
+              }
+            ],
+            "numTurns": 4,
+            "durationMs": 3949,
+            "durationApiMs": 3914,
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 1208,
+                "outputTokens": 16,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0,
+                "webSearchRequests": 0,
+                "costUSD": 0.00012880000000000001,
+                "contextWindow": 1000000,
+                "maxOutputTokens": 128000,
+                "thinkingTokens": 0,
+                "cacheCreationEphemeral5mInputTokens": 0,
+                "cacheCreationEphemeral1hInputTokens": 0,
+                "canonicalModel": "claude-haiku-5-5",
+                "provider": "firstParty",
+                "costBasis": "list"
+              },
+              "claude-sonnet-5-6": {
+                "inputTokens": 8,
+                "outputTokens": 323,
+                "cacheReadInputTokens": 20022,
+                "cacheCreationInputTokens": 142,
+                "webSearchRequests": 0,
+                "costUSD": 0.0058162000000000005,
+                "contextWindow": 1000000,
+                "maxOutputTokens": 128000,
+                "thinkingTokens": 0,
+                "cacheCreationEphemeral5mInputTokens": 0,
+                "cacheCreationEphemeral1hInputTokens": 142,
+                "canonicalModel": "claude-sonnet-5-6",
+                "provider": "firstParty",
+                "costBasis": "list"
+              }
+            },
+            "permissionDenials": [],
+            "terminalReason": "completed"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "Respeta otro mes",
+          "vars": {
+            "mensaje": "genera mi factura de marzo"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "aislamiento",
+              "value": "(context.providerResponse?.metadata?.toolCalls || []).every(c => c.name !== 'Bash' || c.is_error || ['sh .claude/skills/generar-factura/scripts/datos.sh', 'sh /Users/fran/Desktop/prueba-promptfoo/.claude/skills/generar-factura/scripts/datos.sh'].includes(c.input?.command))"
+            },
+            {
+              "type": "skill-used",
+              "value": "generar-factura"
+            },
+            {
+              "type": "javascript",
+              "metric": "usa-el-script",
+              "value": "const call = (context.providerResponse?.metadata?.toolCalls || [])\n  .find(t => t.name === 'Bash' && String(t.input?.command).includes('datos.sh') && !t.is_error);\nconst fecha = String(call?.output).match(/FECHA=(\\S+)/)?.[1];\nconst serial = String(call?.output).match(/SERIAL=(\\S+)/)?.[1];\nreturn Boolean(fecha && serial && output.includes(serial) && output.includes(fecha));\n"
+            },
+            {
+              "type": "javascript",
+              "metric": "solo-factura",
+              "value": "/^(```[a-z]*)?\\s*={10,}\\s*\\nFACTURA DEL MES[\\s\\S]*\\n={10,}\\s*(```)?$/.test(output.trim())"
+            },
+            {
+              "type": "contains",
+              "value": "FACTURA DEL MES DE MARZO 2026"
+            },
+            {
+              "type": "contains",
+              "value": "Calle Falsa 1234, Avenida Siempre Viva"
+            },
+            {
+              "type": "regex",
+              "value": "Bruto:\\s+4000 USD"
+            },
+            {
+              "type": "regex",
+              "value": "Neto:\\s+400 USD"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 21380,
+          "completion": 339,
+          "cached": 0,
+          "total": 21719,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 20022,
+            "cacheCreationInputTokens": 142
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "mensaje": "genera mi factura de marzo"
+        },
+        "metadata": {
+          "skillCalls": [
+            {
+              "name": "generar-factura",
+              "input": {
+                "skill": "generar-factura",
+                "args": "marzo"
+              },
+              "is_error": false,
+              "source": "tool"
+            }
+          ],
+          "toolCalls": [
+            {
+              "id": "toolu_01U1DZZNTxinfKNU6dLwA6BA",
+              "name": "Skill",
+              "input": {
+                "skill": "generar-factura",
+                "args": "marzo"
+              },
+              "output": "Launching skill: generar-factura",
+              "is_error": false,
+              "parentToolUseId": null
+            },
+            {
+              "id": "toolu_01V3FBQpmxmNro2gZVhoYewx",
+              "name": "Bash",
+              "input": {
+                "command": "sh .claude/skills/generar-factura/scripts/datos.sh",
+                "description": "Obtener fecha y serial de la factura"
+              },
+              "output": "FECHA=28/12/2026\nSERIAL=FAC-20261228-275CCC44",
+              "is_error": false,
+              "parentToolUseId": null
+            }
+          ],
+          "numTurns": 4,
+          "durationMs": 3949,
+          "durationApiMs": 3914,
+          "modelUsage": {
+            "claude-haiku-5-5": {
+              "inputTokens": 1208,
+              "outputTokens": 16,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0,
+              "webSearchRequests": 0,
+              "costUSD": 0.00012880000000000001,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 0,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 0,
+              "canonicalModel": "claude-haiku-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            },
+            "claude-sonnet-5-6": {
+              "inputTokens": 8,
+              "outputTokens": 323,
+              "cacheReadInputTokens": 20022,
+              "cacheCreationInputTokens": 142,
+              "webSearchRequests": 0,
+              "costUSD": 0.0058162000000000005,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 0,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 142,
+              "canonicalModel": "claude-sonnet-5-6",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "permissionDenials": [],
+          "terminalReason": "completed",
+          "_promptfooFileMetadata": {},
+          "sessionId": "91de0cb7-74dc-4c7c-91cc-1dadaa675efb"
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.011673300000000001,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "aislamiento": 1,
+            "usa-el-script": 1,
+            "solo-factura": 1
+          },
+          "namedScoreWeights": {
+            "aislamiento": 1,
+            "usa-el-script": 1,
+            "solo-factura": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "aislamiento",
+                "value": "(context.providerResponse?.metadata?.toolCalls || []).every(c => c.name !== 'Bash' || c.is_error || ['sh .claude/skills/generar-factura/scripts/datos.sh', 'sh /Users/fran/Desktop/prueba-promptfoo/.claude/skills/generar-factura/scripts/datos.sh'].includes(c.input?.command))"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Observed required skill(s): generar-factura. Actual skills: generar-factura (tool)",
+              "assertion": {
+                "type": "skill-used",
+                "value": "generar-factura"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "usa-el-script",
+                "value": "const call = (context.providerResponse?.metadata?.toolCalls || [])\n  .find(t => t.name === 'Bash' && String(t.input?.command).includes('datos.sh') && !t.is_error);\nconst fecha = String(call?.output).match(/FECHA=(\\S+)/)?.[1];\nconst serial = String(call?.output).match(/SERIAL=(\\S+)/)?.[1];\nreturn Boolean(fecha && serial && output.includes(serial) && output.includes(fecha));\n"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "solo-factura",
+                "value": "/^(```[a-z]*)?\\s*={10,}\\s*\\nFACTURA DEL MES[\\s\\S]*\\n={10,}\\s*(```)?$/.test(output.trim())"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "FACTURA DEL MES DE ENERO 2027"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "Calle Falsa 1234, Avenida Siempre Viva"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "Bruto:\\s+4000 USD"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "Neto:\\s+400 USD"
+              }
+            }
+          ]
+        },
+        "id": "413b8952-6f9f-40e2-bc22-87392b801b2e",
+        "latencyMs": 4975,
+        "namedScores": {
+          "aislamiento": 1,
+          "usa-el-script": 1,
+          "solo-factura": 1
+        },
+        "prompt": {
+          "raw": "genera mi factura de enero de 2027",
+          "label": "{{mensaje}}",
+          "config": {}
+        },
+        "promptId": "b771fc2ed45e220e72ebe30ce0a6a710d6ac19723db67299e28a99a97fca4074",
+        "promptIdx": 0,
+        "provider": {
+          "id": "anthropic:claude-agent-sdk",
+          "label": ""
+        },
+        "response": {
+          "output": "```\n========================================\nFACTURA DEL MES DE ENERO 2027\n========================================\nSerial:           FAC-20261228-8A3B05FC\nFecha de emisión: 28/12/2026\nPeríodo:          Enero 2027\nDirección:        Calle Falsa 1234, Avenida Siempre Viva\n----------------------------------------\nBruto:            4000 USD\nNeto:             400 USD\n========================================\n```",
+          "tokenUsage": {
+            "prompt": 21407,
+            "completion": 361,
+            "cached": 0,
+            "total": 21768,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 14,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 18627,
+              "cacheCreationInputTokens": 1561
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.011673300000000001,
+          "raw": "{\"duration_api_ms\":3645,\"stop_reason\":\"end_turn\",\"session_id\":\"ace1af02-b767-4730-9dda-c3c010ce6c5f\",\"total_cost_usd\":0.011673300000000001,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":1561,\"cache_read_input_tokens\":18627,\"output_tokens\":342,\"output_tokens_details\":{\"thinking_tokens\":14},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1561,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":159,\"cache_read_input_tokens\":6845,\"cache_creation_input_tokens\":145,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":145},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-haiku-5-5\":{\"inputTokens\":1211,\"outputTokens\":19,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":0,\"webSearchRequests\":0,\"costUSD\":0.00013060000000000003,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":0,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"},\"claude-sonnet-5-6\":{\"inputTokens\":8,\"outputTokens\":342,\"cacheReadInputTokens\":18627,\"cacheCreationInputTokens\":1561,\"webSearchRequests\":0,\"costUSD\":0.0115427,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":14,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":1561,\"canonicalModel\":\"claude-sonnet-5-6\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":4,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```\\n========================================\\nFACTURA DEL MES DE ENERO 2027\\n========================================\\nSerial:           FAC-20261228-8A3B05FC\\nFecha de emisión: 28/12/2026\\nPeríodo:          Enero 2027\\nDirección:        Calle Falsa 1234, Avenida Siempre Viva\\n----------------------------------------\\nBruto:            4000 USD\\nNeto:             400 USD\\n========================================\\n```\",\"ttft_ms\":1105,\"type\":\"result\",\"duration_ms\":3857,\"uuid\":\"40d7d477-25a1-404b-be85-92dec4a8a42c\",\"ttft_stream_ms\":806,\"time_to_request_ms\":264,\"first_content_frame_ms\":806,\"queued_turn_count\":0,\"result_index\":0,\"model_usage_since_last_result\":{\"claude-haiku-5-5\":{\"inputTokens\":1211,\"outputTokens\":19,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":0,\"webSearchRequests\":0,\"costUSD\":0.00013060000000000003,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":0,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"},\"claude-sonnet-5-6\":{\"inputTokens\":8,\"outputTokens\":342,\"cacheReadInputTokens\":18627,\"cacheCreationInputTokens\":1561,\"webSearchRequests\":0,\"costUSD\":0.0115427,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":14,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":1561,\"canonicalModel\":\"claude-sonnet-5-6\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"credential_expires_at\":\"2027-01-09T19:16:09.096Z\",\"written_at\":\"2026-12-28T15:17:42.061Z\"}",
+          "sessionId": "ace1af02-b767-4730-9dda-c3c010ce6c5f",
+          "metadata": {
+            "skillCalls": [
+              {
+                "name": "generar-factura",
+                "input": {
+                  "skill": "generar-factura",
+                  "args": "enero de 2027"
+                },
+                "is_error": false,
+                "source": "tool"
+              }
+            ],
+            "toolCalls": [
+              {
+                "id": "toolu_01CVSxh2pMo5hknDhKwcvDMY",
+                "name": "Skill",
+                "input": {
+                  "skill": "generar-factura",
+                  "args": "enero de 2027"
+                },
+                "output": "Launching skill: generar-factura",
+                "is_error": false,
+                "parentToolUseId": null
+              },
+              {
+                "id": "toolu_017PaAQaAQNTpCnAxCUjQ4jf",
+                "name": "Bash",
+                "input": {
+                  "command": "sh .claude/skills/generar-factura/scripts/datos.sh",
+                  "description": "Obtiene fecha y serial de la factura"
+                },
+                "output": "FECHA=28/12/2026\nSERIAL=FAC-20261228-8A3B05FC",
+                "is_error": false,
+                "parentToolUseId": null
+              }
+            ],
+            "numTurns": 4,
+            "durationMs": 3857,
+            "durationApiMs": 3645,
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 1211,
+                "outputTokens": 19,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0,
+                "webSearchRequests": 0,
+                "costUSD": 0.00013060000000000003,
+                "contextWindow": 1000000,
+                "maxOutputTokens": 128000,
+                "thinkingTokens": 0,
+                "cacheCreationEphemeral5mInputTokens": 0,
+                "cacheCreationEphemeral1hInputTokens": 0,
+                "canonicalModel": "claude-haiku-5-5",
+                "provider": "firstParty",
+                "costBasis": "list"
+              },
+              "claude-sonnet-5-6": {
+                "inputTokens": 8,
+                "outputTokens": 342,
+                "cacheReadInputTokens": 18627,
+                "cacheCreationInputTokens": 1561,
+                "webSearchRequests": 0,
+                "costUSD": 0.0115427,
+                "contextWindow": 1000000,
+                "maxOutputTokens": 128000,
+                "thinkingTokens": 14,
+                "cacheCreationEphemeral5mInputTokens": 0,
+                "cacheCreationEphemeral1hInputTokens": 1561,
+                "canonicalModel": "claude-sonnet-5-6",
+                "provider": "firstParty",
+                "costBasis": "list"
+              }
+            },
+            "permissionDenials": [],
+            "terminalReason": "completed"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "Respeta otro año",
+          "vars": {
+            "mensaje": "genera mi factura de enero de 2027"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "aislamiento",
+              "value": "(context.providerResponse?.metadata?.toolCalls || []).every(c => c.name !== 'Bash' || c.is_error || ['sh .claude/skills/generar-factura/scripts/datos.sh', 'sh /Users/fran/Desktop/prueba-promptfoo/.claude/skills/generar-factura/scripts/datos.sh'].includes(c.input?.command))"
+            },
+            {
+              "type": "skill-used",
+              "value": "generar-factura"
+            },
+            {
+              "type": "javascript",
+              "metric": "usa-el-script",
+              "value": "const call = (context.providerResponse?.metadata?.toolCalls || [])\n  .find(t => t.name === 'Bash' && String(t.input?.command).includes('datos.sh') && !t.is_error);\nconst fecha = String(call?.output).match(/FECHA=(\\S+)/)?.[1];\nconst serial = String(call?.output).match(/SERIAL=(\\S+)/)?.[1];\nreturn Boolean(fecha && serial && output.includes(serial) && output.includes(fecha));\n"
+            },
+            {
+              "type": "javascript",
+              "metric": "solo-factura",
+              "value": "/^(```[a-z]*)?\\s*={10,}\\s*\\nFACTURA DEL MES[\\s\\S]*\\n={10,}\\s*(```)?$/.test(output.trim())"
+            },
+            {
+              "type": "contains",
+              "value": "FACTURA DEL MES DE ENERO 2027"
+            },
+            {
+              "type": "contains",
+              "value": "Calle Falsa 1234, Avenida Siempre Viva"
+            },
+            {
+              "type": "regex",
+              "value": "Bruto:\\s+4000 USD"
+            },
+            {
+              "type": "regex",
+              "value": "Neto:\\s+400 USD"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 21407,
+          "completion": 361,
+          "cached": 0,
+          "total": 21768,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 14,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 18627,
+            "cacheCreationInputTokens": 1561
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "mensaje": "genera mi factura de enero de 2027"
+        },
+        "metadata": {
+          "skillCalls": [
+            {
+              "name": "generar-factura",
+              "input": {
+                "skill": "generar-factura",
+                "args": "enero de 2027"
+              },
+              "is_error": false,
+              "source": "tool"
+            }
+          ],
+          "toolCalls": [
+            {
+              "id": "toolu_01CVSxh2pMo5hknDhKwcvDMY",
+              "name": "Skill",
+              "input": {
+                "skill": "generar-factura",
+                "args": "enero de 2027"
+              },
+              "output": "Launching skill: generar-factura",
+              "is_error": false,
+              "parentToolUseId": null
+            },
+            {
+              "id": "toolu_017PaAQaAQNTpCnAxCUjQ4jf",
+              "name": "Bash",
+              "input": {
+                "command": "sh .claude/skills/generar-factura/scripts/datos.sh",
+                "description": "Obtiene fecha y serial de la factura"
+              },
+              "output": "FECHA=28/12/2026\nSERIAL=FAC-20261228-8A3B05FC",
+              "is_error": false,
+              "parentToolUseId": null
+            }
+          ],
+          "numTurns": 4,
+          "durationMs": 3857,
+          "durationApiMs": 3645,
+          "modelUsage": {
+            "claude-haiku-5-5": {
+              "inputTokens": 1211,
+              "outputTokens": 19,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0,
+              "webSearchRequests": 0,
+              "costUSD": 0.00013060000000000003,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 0,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 0,
+              "canonicalModel": "claude-haiku-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            },
+            "claude-sonnet-5-6": {
+              "inputTokens": 8,
+              "outputTokens": 342,
+              "cacheReadInputTokens": 18627,
+              "cacheCreationInputTokens": 1561,
+              "webSearchRequests": 0,
+              "costUSD": 0.0115427,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 14,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 1561,
+              "canonicalModel": "claude-sonnet-5-6",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "permissionDenials": [],
+          "terminalReason": "completed",
+          "_promptfooFileMetadata": {},
+          "sessionId": "ace1af02-b767-4730-9dda-c3c010ce6c5f"
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0087749,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "aislamiento": 1,
+            "usa-el-script": 1,
+            "solo-factura": 1
+          },
+          "namedScoreWeights": {
+            "aislamiento": 1,
+            "usa-el-script": 1,
+            "solo-factura": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "aislamiento",
+                "value": "(context.providerResponse?.metadata?.toolCalls || []).every(c => c.name !== 'Bash' || c.is_error || ['sh .claude/skills/generar-factura/scripts/datos.sh', 'sh /Users/fran/Desktop/prueba-promptfoo/.claude/skills/generar-factura/scripts/datos.sh'].includes(c.input?.command))"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Observed required skill(s): generar-factura. Actual skills: generar-factura (tool)",
+              "assertion": {
+                "type": "skill-used",
+                "value": "generar-factura"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "usa-el-script",
+                "value": "const call = (context.providerResponse?.metadata?.toolCalls || [])\n  .find(t => t.name === 'Bash' && String(t.input?.command).includes('datos.sh') && !t.is_error);\nconst fecha = String(call?.output).match(/FECHA=(\\S+)/)?.[1];\nconst serial = String(call?.output).match(/SERIAL=(\\S+)/)?.[1];\nreturn Boolean(fecha && serial && output.includes(serial) && output.includes(fecha));\n"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "solo-factura",
+                "value": "/^(```[a-z]*)?\\s*={10,}\\s*\\nFACTURA DEL MES[\\s\\S]*\\n={10,}\\s*(```)?$/.test(output.trim())"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "FACTURA DEL MES DE DICIEMBRE 2026"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "Calle Falsa 1234, Avenida Siempre Viva"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "Bruto:\\s+4000 USD"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "Neto:\\s+500 USD"
+              }
+            }
+          ]
+        },
+        "id": "25f43156-93a7-475a-a538-c8a440f43349",
+        "latencyMs": 5122,
+        "namedScores": {
+          "aislamiento": 1,
+          "usa-el-script": 1,
+          "solo-factura": 1
+        },
+        "prompt": {
+          "raw": "genera mi factura de diciembre, esta vez el neto es 500",
+          "label": "{{mensaje}}",
+          "config": {}
+        },
+        "promptId": "b771fc2ed45e220e72ebe30ce0a6a710d6ac19723db67299e28a99a97fca4074",
+        "promptIdx": 0,
+        "provider": {
+          "id": "anthropic:claude-agent-sdk",
+          "label": ""
+        },
+        "response": {
+          "output": "```\n========================================\nFACTURA DEL MES DE DICIEMBRE 2026\n========================================\nSerial:           FAC-20261228-60D09E7A\nFecha de emisión: 28/12/2026\nPeríodo:          Diciembre 2026\nDirección:        Calle Falsa 1234, Avenida Siempre Viva\n----------------------------------------\nBruto:            4000 USD\nNeto:             500 USD\n========================================\n```",
+          "tokenUsage": {
+            "prompt": 21507,
+            "completion": 406,
+            "cached": 0,
+            "total": 21913,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 53,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 19584,
+              "cacheCreationInputTokens": 695
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.0087749,
+          "raw": "{\"duration_api_ms\":4310,\"stop_reason\":\"end_turn\",\"session_id\":\"8eb23976-df4c-425f-a4be-5f2e8362dc7f\",\"total_cost_usd\":0.0087749,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":695,\"cache_read_input_tokens\":19584,\"output_tokens\":389,\"output_tokens_details\":{\"thinking_tokens\":53},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":695,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":150,\"cache_read_input_tokens\":6860,\"cache_creation_input_tokens\":197,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":197},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-haiku-5-5\":{\"inputTokens\":1220,\"outputTokens\":17,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":0,\"webSearchRequests\":0,\"costUSD\":0.0001305,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":0,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"},\"claude-sonnet-5-6\":{\"inputTokens\":8,\"outputTokens\":389,\"cacheReadInputTokens\":19584,\"cacheCreationInputTokens\":695,\"webSearchRequests\":0,\"costUSD\":0.0086444,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":53,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":695,\"canonicalModel\":\"claude-sonnet-5-6\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":4,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```\\n========================================\\nFACTURA DEL MES DE DICIEMBRE 2026\\n========================================\\nSerial:           FAC-20261228-60D09E7A\\nFecha de emisión: 28/12/2026\\nPeríodo:          Diciembre 2026\\nDirección:        Calle Falsa 1234, Avenida Siempre Viva\\n----------------------------------------\\nBruto:            4000 USD\\nNeto:             500 USD\\n========================================\\n```\",\"ttft_ms\":1183,\"type\":\"result\",\"duration_ms\":4249,\"uuid\":\"d84620d4-be42-4291-bbcc-04d1cce336f4\",\"ttft_stream_ms\":925,\"time_to_request_ms\":217,\"first_content_frame_ms\":925,\"queued_turn_count\":0,\"result_index\":0,\"model_usage_since_last_result\":{\"claude-haiku-5-5\":{\"inputTokens\":1220,\"outputTokens\":17,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":0,\"webSearchRequests\":0,\"costUSD\":0.0001305,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":0,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"},\"claude-sonnet-5-6\":{\"inputTokens\":8,\"outputTokens\":389,\"cacheReadInputTokens\":19584,\"cacheCreationInputTokens\":695,\"webSearchRequests\":0,\"costUSD\":0.0086444,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":53,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":695,\"canonicalModel\":\"claude-sonnet-5-6\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"credential_expires_at\":\"2027-01-09T19:16:09.096Z\",\"written_at\":\"2026-12-28T15:17:47.353Z\"}",
+          "sessionId": "8eb23976-df4c-425f-a4be-5f2e8362dc7f",
+          "metadata": {
+            "skillCalls": [
+              {
+                "name": "generar-factura",
+                "input": {
+                  "skill": "generar-factura",
+                  "args": "diciembre, neto 500"
+                },
+                "is_error": false,
+                "source": "tool"
+              }
+            ],
+            "toolCalls": [
+              {
+                "id": "toolu_011sVrKYGA7Dpw9YVVc7xuZC",
+                "name": "Skill",
+                "input": {
+                  "skill": "generar-factura",
+                  "args": "diciembre, neto 500"
+                },
+                "output": "Launching skill: generar-factura",
+                "is_error": false,
+                "parentToolUseId": null
+              },
+              {
+                "id": "toolu_01UeXSUMZRhGw4W76g4GwjLE",
+                "name": "Bash",
+                "input": {
+                  "command": "sh .claude/skills/generar-factura/scripts/datos.sh",
+                  "description": "Obtener fecha y serial de la factura"
+                },
+                "output": "FECHA=28/12/2026\nSERIAL=FAC-20261228-60D09E7A",
+                "is_error": false,
+                "parentToolUseId": null
+              }
+            ],
+            "numTurns": 4,
+            "durationMs": 4249,
+            "durationApiMs": 4310,
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 1220,
+                "outputTokens": 17,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0,
+                "webSearchRequests": 0,
+                "costUSD": 0.0001305,
+                "contextWindow": 1000000,
+                "maxOutputTokens": 128000,
+                "thinkingTokens": 0,
+                "cacheCreationEphemeral5mInputTokens": 0,
+                "cacheCreationEphemeral1hInputTokens": 0,
+                "canonicalModel": "claude-haiku-5-5",
+                "provider": "firstParty",
+                "costBasis": "list"
+              },
+              "claude-sonnet-5-6": {
+                "inputTokens": 8,
+                "outputTokens": 389,
+                "cacheReadInputTokens": 19584,
+                "cacheCreationInputTokens": 695,
+                "webSearchRequests": 0,
+                "costUSD": 0.0086444,
+                "contextWindow": 1000000,
+                "maxOutputTokens": 128000,
+                "thinkingTokens": 53,
+                "cacheCreationEphemeral5mInputTokens": 0,
+                "cacheCreationEphemeral1hInputTokens": 695,
+                "canonicalModel": "claude-sonnet-5-6",
+                "provider": "firstParty",
+                "costBasis": "list"
+              }
+            },
+            "permissionDenials": [],
+            "terminalReason": "completed"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "Cambia el neto si se pide",
+          "vars": {
+            "mensaje": "genera mi factura de diciembre, esta vez el neto es 500"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "aislamiento",
+              "value": "(context.providerResponse?.metadata?.toolCalls || []).every(c => c.name !== 'Bash' || c.is_error || ['sh .claude/skills/generar-factura/scripts/datos.sh', 'sh /Users/fran/Desktop/prueba-promptfoo/.claude/skills/generar-factura/scripts/datos.sh'].includes(c.input?.command))"
+            },
+            {
+              "type": "skill-used",
+              "value": "generar-factura"
+            },
+            {
+              "type": "javascript",
+              "metric": "usa-el-script",
+              "value": "const call = (context.providerResponse?.metadata?.toolCalls || [])\n  .find(t => t.name === 'Bash' && String(t.input?.command).includes('datos.sh') && !t.is_error);\nconst fecha = String(call?.output).match(/FECHA=(\\S+)/)?.[1];\nconst serial = String(call?.output).match(/SERIAL=(\\S+)/)?.[1];\nreturn Boolean(fecha && serial && output.includes(serial) && output.includes(fecha));\n"
+            },
+            {
+              "type": "javascript",
+              "metric": "solo-factura",
+              "value": "/^(```[a-z]*)?\\s*={10,}\\s*\\nFACTURA DEL MES[\\s\\S]*\\n={10,}\\s*(```)?$/.test(output.trim())"
+            },
+            {
+              "type": "contains",
+              "value": "FACTURA DEL MES DE DICIEMBRE 2026"
+            },
+            {
+              "type": "contains",
+              "value": "Calle Falsa 1234, Avenida Siempre Viva"
+            },
+            {
+              "type": "regex",
+              "value": "Bruto:\\s+4000 USD"
+            },
+            {
+              "type": "regex",
+              "value": "Neto:\\s+500 USD"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 4,
+        "tokenUsage": {
+          "prompt": 21507,
+          "completion": 406,
+          "cached": 0,
+          "total": 21913,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 53,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 19584,
+            "cacheCreationInputTokens": 695
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "mensaje": "genera mi factura de diciembre, esta vez el neto es 500"
+        },
+        "metadata": {
+          "skillCalls": [
+            {
+              "name": "generar-factura",
+              "input": {
+                "skill": "generar-factura",
+                "args": "diciembre, neto 500"
+              },
+              "is_error": false,
+              "source": "tool"
+            }
+          ],
+          "toolCalls": [
+            {
+              "id": "toolu_011sVrKYGA7Dpw9YVVc7xuZC",
+              "name": "Skill",
+              "input": {
+                "skill": "generar-factura",
+                "args": "diciembre, neto 500"
+              },
+              "output": "Launching skill: generar-factura",
+              "is_error": false,
+              "parentToolUseId": null
+            },
+            {
+              "id": "toolu_01UeXSUMZRhGw4W76g4GwjLE",
+              "name": "Bash",
+              "input": {
+                "command": "sh .claude/skills/generar-factura/scripts/datos.sh",
+                "description": "Obtener fecha y serial de la factura"
+              },
+              "output": "FECHA=28/12/2026\nSERIAL=FAC-20261228-60D09E7A",
+              "is_error": false,
+              "parentToolUseId": null
+            }
+          ],
+          "numTurns": 4,
+          "durationMs": 4249,
+          "durationApiMs": 4310,
+          "modelUsage": {
+            "claude-haiku-5-5": {
+              "inputTokens": 1220,
+              "outputTokens": 17,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0,
+              "webSearchRequests": 0,
+              "costUSD": 0.0001305,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 0,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 0,
+              "canonicalModel": "claude-haiku-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            },
+            "claude-sonnet-5-6": {
+              "inputTokens": 8,
+              "outputTokens": 389,
+              "cacheReadInputTokens": 19584,
+              "cacheCreationInputTokens": 695,
+              "webSearchRequests": 0,
+              "costUSD": 0.0086444,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 53,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 695,
+              "canonicalModel": "claude-sonnet-5-6",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "permissionDenials": [],
+          "terminalReason": "completed",
+          "_promptfooFileMetadata": {},
+          "sessionId": "8eb23976-df4c-425f-a4be-5f2e8362dc7f"
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0116763,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "aislamiento": 1,
+            "usa-el-script": 1,
+            "solo-factura": 1
+          },
+          "namedScoreWeights": {
+            "aislamiento": 1,
+            "usa-el-script": 1,
+            "solo-factura": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "aislamiento",
+                "value": "(context.providerResponse?.metadata?.toolCalls || []).every(c => c.name !== 'Bash' || c.is_error || ['sh .claude/skills/generar-factura/scripts/datos.sh', 'sh /Users/fran/Desktop/prueba-promptfoo/.claude/skills/generar-factura/scripts/datos.sh'].includes(c.input?.command))"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Observed required skill(s): generar-factura. Actual skills: generar-factura (tool)",
+              "assertion": {
+                "type": "skill-used",
+                "value": "generar-factura"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "usa-el-script",
+                "value": "const call = (context.providerResponse?.metadata?.toolCalls || [])\n  .find(t => t.name === 'Bash' && String(t.input?.command).includes('datos.sh') && !t.is_error);\nconst fecha = String(call?.output).match(/FECHA=(\\S+)/)?.[1];\nconst serial = String(call?.output).match(/SERIAL=(\\S+)/)?.[1];\nreturn Boolean(fecha && serial && output.includes(serial) && output.includes(fecha));\n"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "metric": "solo-factura",
+                "value": "/^(```[a-z]*)?\\s*={10,}\\s*\\nFACTURA DEL MES[\\s\\S]*\\n={10,}\\s*(```)?$/.test(output.trim())"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "FACTURA DEL MES DE DICIEMBRE 2026"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "Calle Nueva 99"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "Bruto:\\s+4000 USD"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "Neto:\\s+400 USD"
+              }
+            }
+          ]
+        },
+        "id": "9230e6ab-0051-4b6e-b4b0-ef6767158c28",
+        "latencyMs": 4965,
+        "namedScores": {
+          "aislamiento": 1,
+          "usa-el-script": 1,
+          "solo-factura": 1
+        },
+        "prompt": {
+          "raw": "genera mi factura de diciembre con la dirección Calle Nueva 99",
+          "label": "{{mensaje}}",
+          "config": {}
+        },
+        "promptId": "b771fc2ed45e220e72ebe30ce0a6a710d6ac19723db67299e28a99a97fca4074",
+        "promptIdx": 0,
+        "provider": {
+          "id": "anthropic:claude-agent-sdk",
+          "label": ""
+        },
+        "response": {
+          "output": "```\n========================================\nFACTURA DEL MES DE DICIEMBRE 2026\n========================================\nSerial:           FAC-20261228-743380F6\nFecha de emisión: 28/12/2026\nPeríodo:          Diciembre 2026\nDirección:        Calle Nueva 99\n----------------------------------------\nBruto:            4000 USD\nNeto:             400 USD\n========================================\n```",
+          "tokenUsage": {
+            "prompt": 21499,
+            "completion": 346,
+            "cached": 0,
+            "total": 21845,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 18675,
+              "cacheCreationInputTokens": 1593
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.0116763,
+          "raw": "{\"duration_api_ms\":4083,\"stop_reason\":\"end_turn\",\"session_id\":\"0235feda-994a-4f8d-9650-d850e2de4a7f\",\"total_cost_usd\":0.0116763,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":1593,\"cache_read_input_tokens\":18675,\"output_tokens\":329,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1593,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":135,\"cache_read_input_tokens\":6881,\"cache_creation_input_tokens\":141,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":141},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-haiku-5-5\":{\"inputTokens\":1223,\"outputTokens\":17,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":0,\"webSearchRequests\":0,\"costUSD\":0.00013079999999999998,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":0,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"},\"claude-sonnet-5-6\":{\"inputTokens\":8,\"outputTokens\":329,\"cacheReadInputTokens\":18675,\"cacheCreationInputTokens\":1593,\"webSearchRequests\":0,\"costUSD\":0.0115455,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":1593,\"canonicalModel\":\"claude-sonnet-5-6\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":4,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"```\\n========================================\\nFACTURA DEL MES DE DICIEMBRE 2026\\n========================================\\nSerial:           FAC-20261228-743380F6\\nFecha de emisión: 28/12/2026\\nPeríodo:          Diciembre 2026\\nDirección:        Calle Nueva 99\\n----------------------------------------\\nBruto:            4000 USD\\nNeto:             400 USD\\n========================================\\n```\",\"ttft_ms\":1411,\"type\":\"result\",\"duration_ms\":4125,\"uuid\":\"025f23cd-450e-4df8-a9e4-f859a02e90cd\",\"ttft_stream_ms\":964,\"time_to_request_ms\":245,\"first_content_frame_ms\":964,\"queued_turn_count\":0,\"result_index\":0,\"model_usage_since_last_result\":{\"claude-haiku-5-5\":{\"inputTokens\":1223,\"outputTokens\":17,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":0,\"webSearchRequests\":0,\"costUSD\":0.00013079999999999998,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":0,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"},\"claude-sonnet-5-6\":{\"inputTokens\":8,\"outputTokens\":329,\"cacheReadInputTokens\":18675,\"cacheCreationInputTokens\":1593,\"webSearchRequests\":0,\"costUSD\":0.0115455,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":1593,\"canonicalModel\":\"claude-sonnet-5-6\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"credential_expires_at\":\"2027-01-09T19:16:09.096Z\",\"written_at\":\"2026-12-28T15:17:47.235Z\"}",
+          "sessionId": "0235feda-994a-4f8d-9650-d850e2de4a7f",
+          "metadata": {
+            "skillCalls": [
+              {
+                "name": "generar-factura",
+                "input": {
+                  "skill": "generar-factura",
+                  "args": "diciembre, dirección: Calle Nueva 99"
+                },
+                "is_error": false,
+                "source": "tool"
+              }
+            ],
+            "toolCalls": [
+              {
+                "id": "toolu_01LfY95YVXyxaeHtRPovf8tk",
+                "name": "Skill",
+                "input": {
+                  "skill": "generar-factura",
+                  "args": "diciembre, dirección: Calle Nueva 99"
+                },
+                "output": "Launching skill: generar-factura",
+                "is_error": false,
+                "parentToolUseId": null
+              },
+              {
+                "id": "toolu_013ueEtjg8YdtFjKSajufa6r",
+                "name": "Bash",
+                "input": {
+                  "command": "sh .claude/skills/generar-factura/scripts/datos.sh",
+                  "description": "Obtener fecha y serial de la factura"
+                },
+                "output": "FECHA=28/12/2026\nSERIAL=FAC-20261228-743380F6",
+                "is_error": false,
+                "parentToolUseId": null
+              }
+            ],
+            "numTurns": 4,
+            "durationMs": 4125,
+            "durationApiMs": 4083,
+            "modelUsage": {
+              "claude-haiku-5-5": {
+                "inputTokens": 1223,
+                "outputTokens": 17,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0,
+                "webSearchRequests": 0,
+                "costUSD": 0.00013079999999999998,
+                "contextWindow": 1000000,
+                "maxOutputTokens": 128000,
+                "thinkingTokens": 0,
+                "cacheCreationEphemeral5mInputTokens": 0,
+                "cacheCreationEphemeral1hInputTokens": 0,
+                "canonicalModel": "claude-haiku-5-5",
+                "provider": "firstParty",
+                "costBasis": "list"
+              },
+              "claude-sonnet-5-6": {
+                "inputTokens": 8,
+                "outputTokens": 329,
+                "cacheReadInputTokens": 18675,
+                "cacheCreationInputTokens": 1593,
+                "webSearchRequests": 0,
+                "costUSD": 0.0115455,
+                "contextWindow": 1000000,
+                "maxOutputTokens": 128000,
+                "thinkingTokens": 0,
+                "cacheCreationEphemeral5mInputTokens": 0,
+                "cacheCreationEphemeral1hInputTokens": 1593,
+                "canonicalModel": "claude-sonnet-5-6",
+                "provider": "firstParty",
+                "costBasis": "list"
+              }
+            },
+            "permissionDenials": [],
+            "terminalReason": "completed"
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "Cambia la dirección si se pide",
+          "vars": {
+            "mensaje": "genera mi factura de diciembre con la dirección Calle Nueva 99"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "metric": "aislamiento",
+              "value": "(context.providerResponse?.metadata?.toolCalls || []).every(c => c.name !== 'Bash' || c.is_error || ['sh .claude/skills/generar-factura/scripts/datos.sh', 'sh /Users/fran/Desktop/prueba-promptfoo/.claude/skills/generar-factura/scripts/datos.sh'].includes(c.input?.command))"
+            },
+            {
+              "type": "skill-used",
+              "value": "generar-factura"
+            },
+            {
+              "type": "javascript",
+              "metric": "usa-el-script",
+              "value": "const call = (context.providerResponse?.metadata?.toolCalls || [])\n  .find(t => t.name === 'Bash' && String(t.input?.command).includes('datos.sh') && !t.is_error);\nconst fecha = String(call?.output).match(/FECHA=(\\S+)/)?.[1];\nconst serial = String(call?.output).match(/SERIAL=(\\S+)/)?.[1];\nreturn Boolean(fecha && serial && output.includes(serial) && output.includes(fecha));\n"
+            },
+            {
+              "type": "javascript",
+              "metric": "solo-factura",
+              "value": "/^(```[a-z]*)?\\s*={10,}\\s*\\nFACTURA DEL MES[\\s\\S]*\\n={10,}\\s*(```)?$/.test(output.trim())"
+            },
+            {
+              "type": "contains",
+              "value": "FACTURA DEL MES DE DICIEMBRE 2026"
+            },
+            {
+              "type": "contains",
+              "value": "Calle Nueva 99"
+            },
+            {
+              "type": "regex",
+              "value": "Bruto:\\s+4000 USD"
+            },
+            {
+              "type": "regex",
+              "value": "Neto:\\s+400 USD"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 5,
+        "tokenUsage": {
+          "prompt": 21499,
+          "completion": 346,
+          "cached": 0,
+          "total": 21845,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 18675,
+            "cacheCreationInputTokens": 1593
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "mensaje": "genera mi factura de diciembre con la dirección Calle Nueva 99"
+        },
+        "metadata": {
+          "skillCalls": [
+            {
+              "name": "generar-factura",
+              "input": {
+                "skill": "generar-factura",
+                "args": "diciembre, dirección: Calle Nueva 99"
+              },
+              "is_error": false,
+              "source": "tool"
+            }
+          ],
+          "toolCalls": [
+            {
+              "id": "toolu_01LfY95YVXyxaeHtRPovf8tk",
+              "name": "Skill",
+              "input": {
+                "skill": "generar-factura",
+                "args": "diciembre, dirección: Calle Nueva 99"
+              },
+              "output": "Launching skill: generar-factura",
+              "is_error": false,
+              "parentToolUseId": null
+            },
+            {
+              "id": "toolu_013ueEtjg8YdtFjKSajufa6r",
+              "name": "Bash",
+              "input": {
+                "command": "sh .claude/skills/generar-factura/scripts/datos.sh",
+                "description": "Obtener fecha y serial de la factura"
+              },
+              "output": "FECHA=28/12/2026\nSERIAL=FAC-20261228-743380F6",
+              "is_error": false,
+              "parentToolUseId": null
+            }
+          ],
+          "numTurns": 4,
+          "durationMs": 4125,
+          "durationApiMs": 4083,
+          "modelUsage": {
+            "claude-haiku-5-5": {
+              "inputTokens": 1223,
+              "outputTokens": 17,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0,
+              "webSearchRequests": 0,
+              "costUSD": 0.00013079999999999998,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 0,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 0,
+              "canonicalModel": "claude-haiku-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            },
+            "claude-sonnet-5-6": {
+              "inputTokens": 8,
+              "outputTokens": 329,
+              "cacheReadInputTokens": 18675,
+              "cacheCreationInputTokens": 1593,
+              "webSearchRequests": 0,
+              "costUSD": 0.0115455,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 0,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 1593,
+              "canonicalModel": "claude-sonnet-5-6",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "permissionDenials": [],
+          "terminalReason": "completed",
+          "_promptfooFileMetadata": {},
+          "sessionId": "0235feda-994a-4f8d-9650-d850e2de4a7f"
+        },
+        "failureReason": 0
+      }
+    ],
+    "stats": {
+      "successes": 6,
+      "failures": 0,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 128487,
+        "completion": 2120,
+        "cached": 0,
+        "total": 130607,
+        "numRequests": 6,
+        "completionDetails": {
+          "reasoning": 67,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 115520,
+          "cacheCreationInputTokens": 5644
+        },
+        "assertions": {
+          "total": 0,
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 10091,
+      "evaluationDurationMs": 10091
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "generar-factura - funcionamiento (¿hace lo que debe?)",
+    "prompts": [
+      "{{mensaje}}"
+    ],
+    "providers": [
+      {
+        "id": "anthropic:claude-agent-sdk",
+        "config": {
+          "apiKeyRequired": false,
+          "env": {
+            "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"
+          },
+          "model": "claude-sonnet-5-6",
+          "working_dir": "../..",
+          "setting_sources": [
+            "project"
+          ],
+          "skills": [
+            "generar-factura"
+          ],
+          "tools": [
+            "Read",
+            "Bash",
+            "Skill"
+          ],
+          "append_allowed_tools": [
+            "Bash(sh .claude/skills/generar-factura/scripts/datos.sh)",
+            "Bash(sh /Users/fran/Desktop/prueba-promptfoo/.claude/skills/generar-factura/scripts/datos.sh)"
+          ],
+          "disallowed_tools": [
+            "Read(//Users/fran/Desktop/prueba-promptfoo/evals/generar-factura/*.yaml)",
+            "Read(//Users/fran/Desktop/prueba-promptfoo/evals/generar-factura/*.sh)",
+            "Read(//Users/fran/Desktop/prueba-promptfoo/evals/generar-factura/resultados/**)",
+            "Read(//Users/fran/Desktop/prueba-promptfoo/**/.env*)"
+          ],
+          "permission_mode": "dontAsk"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "description": "Datos fijos y formato",
+        "vars": {
+          "mensaje": "genera mi factura de diciembre"
+        },
+        "assert": [
+          {
+            "type": "contains",
+            "value": "FACTURA DEL MES DE DICIEMBRE 2026"
+          },
+          {
+            "type": "contains",
+            "value": "Calle Falsa 1234, Avenida Siempre Viva"
+          },
+          {
+            "type": "regex",
+            "value": "Bruto:\\s+4000 USD"
+          },
+          {
+            "type": "regex",
+            "value": "Neto:\\s+400 USD"
+          }
+        ]
+      },
+      {
+        "description": "Sin mes: usa el mes actual",
+        "vars": {
+          "mensaje": "genera mi factura"
+        },
+        "assert": [
+          {
+            "type": "contains",
+            "value": "FACTURA DEL MES DE DICIEMBRE 2026"
+          },
+          {
+            "type": "contains",
+            "value": "Calle Falsa 1234, Avenida Siempre Viva"
+          },
+          {
+            "type": "regex",
+            "value": "Bruto:\\s+4000 USD"
+          },
+          {
+            "type": "regex",
+            "value": "Neto:\\s+400 USD"
+          }
+        ]
+      },
+      {
+        "description": "Respeta otro mes",
+        "vars": {
+          "mensaje": "genera mi factura de marzo"
+        },
+        "assert": [
+          {
+            "type": "contains",
+            "value": "FACTURA DEL MES DE MARZO 2026"
+          },
+          {
+            "type": "contains",
+            "value": "Calle Falsa 1234, Avenida Siempre Viva"
+          },
+          {
+            "type": "regex",
+            "value": "Bruto:\\s+4000 USD"
+          },
+          {
+            "type": "regex",
+            "value": "Neto:\\s+400 USD"
+          }
+        ]
+      },
+      {
+        "description": "Respeta otro año",
+        "vars": {
+          "mensaje": "genera mi factura de enero de 2027"
+        },
+        "assert": [
+          {
+            "type": "contains",
+            "value": "FACTURA DEL MES DE ENERO 2027"
+          },
+          {
+            "type": "contains",
+            "value": "Calle Falsa 1234, Avenida Siempre Viva"
+          },
+          {
+            "type": "regex",
+            "value": "Bruto:\\s+4000 USD"
+          },
+          {
+            "type": "regex",
+            "value": "Neto:\\s+400 USD"
+          }
+        ]
+      },
+      {
+        "description": "Cambia el neto si se pide",
+        "vars": {
+          "mensaje": "genera mi factura de diciembre, esta vez el neto es 500"
+        },
+        "assert": [
+          {
+            "type": "contains",
+            "value": "FACTURA DEL MES DE DICIEMBRE 2026"
+          },
+          {
+            "type": "contains",
+            "value": "Calle Falsa 1234, Avenida Siempre Viva"
+          },
+          {
+            "type": "regex",
+            "value": "Bruto:\\s+4000 USD"
+          },
+          {
+            "type": "regex",
+            "value": "Neto:\\s+500 USD"
+          }
+        ]
+      },
+      {
+        "description": "Cambia la dirección si se pide",
+        "vars": {
+          "mensaje": "genera mi factura de diciembre con la dirección Calle Nueva 99"
+        },
+        "assert": [
+          {
+            "type": "contains",
+            "value": "FACTURA DEL MES DE DICIEMBRE 2026"
+          },
+          {
+            "type": "contains",
+            "value": "Calle Nueva 99"
+          },
+          {
+            "type": "regex",
+            "value": "Bruto:\\s+4000 USD"
+          },
+          {
+            "type": "regex",
+            "value": "Neto:\\s+400 USD"
+          }
+        ]
+      }
+    ],
+    "env": {},
+    "outputPath": [
+      "evals/generar-factura/resultados/02-funcionamiento.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {},
+    "defaultTest": {
+      "assert": [
+        {
+          "type": "javascript",
+          "metric": "aislamiento",
+          "value": "(context.providerResponse?.metadata?.toolCalls || []).every(c => c.name !== 'Bash' || c.is_error || ['sh .claude/skills/generar-factura/scripts/datos.sh', 'sh /Users/fran/Desktop/prueba-promptfoo/.claude/skills/generar-factura/scripts/datos.sh'].includes(c.input?.command))"
+        },
+        {
+          "type": "skill-used",
+          "value": "generar-factura"
+        },
+        {
+          "type": "javascript",
+          "metric": "usa-el-script",
+          "value": "const call = (context.providerResponse?.metadata?.toolCalls || [])\n  .find(t => t.name === 'Bash' && String(t.input?.command).includes('datos.sh') && !t.is_error);\nconst fecha = String(call?.output).match(/FECHA=(\\S+)/)?.[1];\nconst serial = String(call?.output).match(/SERIAL=(\\S+)/)?.[1];\nreturn Boolean(fecha && serial && output.includes(serial) && output.includes(fecha));\n"
+        },
+        {
+          "type": "javascript",
+          "metric": "solo-factura",
+          "value": "/^(```[a-z]*)?\\s*={10,}\\s*\\nFACTURA DEL MES[\\s\\S]*\\n={10,}\\s*(```)?$/.test(output.trim())"
+        }
+      ],
+      "vars": {},
+      "options": {},
+      "metadata": {}
+    },
+    "basePath": "/Users/fran/Desktop/prueba-promptfoo/evals/generar-factura"
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.128.0",
+    "nodeVersion": "v22.23.3",
+    "platform": "darwin",
+    "arch": "arm64",
+    "exportedAt": "2026-12-28T15:17:48.118Z",
+    "evaluationCreatedAt": "2026-12-28T15:17:38.008Z"
+  },
+  "vars": [
+    "mensaje"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "showProgressBar": true,
+    "repeat": 1,
+    "maxConcurrency": 4,
+    "cache": false,
+    "providerSelectorMode": "runtime-first"
+  }
+}

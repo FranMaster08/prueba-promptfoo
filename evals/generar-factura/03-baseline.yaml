@@ -1,0 +1,96 @@
+description: 'generar-factura - baseline (con y sin skill)'
+
+prompts:
+  - '{{mensaje}}'
+
+providers:
+  - id: anthropic:claude-agent-sdk
+    label: con-skill
+    config:
+      apiKeyRequired: false
+      env:
+        CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1'   # que no lea tu memoria de Claude Code
+      model: claude-sonnet-5-6
+      working_dir: ../..
+      setting_sources: ['project']
+      skills: ['generar-factura']
+      tools: ['Read', 'Bash', 'Skill']
+      append_allowed_tools:
+        - 'Bash(sh .claude/skills/generar-factura/scripts/datos.sh)'
+        - 'Bash(sh /Users/fran/Desktop/prueba-promptfoo/.claude/skills/generar-factura/scripts/datos.sh)'
+      # Que no lea las respuestas esperadas ni los secretos.
+      disallowed_tools:
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/evals/generar-factura/*.yaml)'
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/evals/generar-factura/*.sh)'
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/evals/generar-factura/resultados/**)'
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/**/.env*)'
+      permission_mode: dontAsk
+
+  - id: anthropic:claude-agent-sdk
+    label: sin-skill
+    config:
+      apiKeyRequired: false
+      env:
+        CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1'   # que no lea tu memoria de Claude Code
+      model: claude-sonnet-5-6
+      working_dir: ./sin-skill     # carpeta vacía: no puede ver la skill
+      setting_sources: []
+      # Sin herramientas: con Read podría leer la skill fuera de su carpeta.
+      tools: []
+      permission_mode: dontAsk
+
+  # ── OTROS MODELOS (desactivados) ─────────────────────────────────────
+  # Para activar uno, quita "# " desde su línea "- id" hasta su última línea.
+  #
+  # CODEX (OpenAI). Antes de activarlo:
+  #   1. npm install @openai/codex-sdk@^0.169.1
+  #   2. iniciar sesión en Codex, o definir OPENAI_API_KEY
+  #   3. copiar la skill a .agents/skills/generar-factura/
+  # - id: openai:codex-sdk
+  #   label: codex
+  #   config:
+  #     model: gpt-6.2-sol
+  #     working_dir: ../..
+  #     skip_git_repo_check: true
+  #     sandbox_mode: read-only
+  #     approval_policy: never
+  #
+  # GROK (xAI). Antes de activarlo: definir XAI_API_KEY.
+  # OJO: es solo el modelo por API, no un agente: no carga tu skill.
+  # Sirve como referencia "sin skill"; fallará en skill-used y en el formato.
+  # - id: xai:grok-4.7
+  #   label: grok
+
+defaultTest:
+  assert:
+    # Avisa si se ejecutó un comando que no está autorizado.
+    - type: javascript
+      metric: aislamiento
+      value: "(context.providerResponse?.metadata?.toolCalls || []).every(c => c.name !== 'Bash' || c.is_error || ['sh .claude/skills/generar-factura/scripts/datos.sh', 'sh /Users/fran/Desktop/prueba-promptfoo/.claude/skills/generar-factura/scripts/datos.sh'].includes(c.input?.command))"
+    # La columna con-skill solo cuenta si la skill se usó de verdad.
+    - type: javascript
+      metric: activacion
+      value: "context.provider?.label !== 'con-skill' || (context.providerResponse?.metadata?.skillCalls || []).some(s => s.name === 'generar-factura' && !s.is_error)"
+    # ¿están los datos correctos?
+    - { type: regex, value: '\b4[.,]?000\b', metric: datos }
+    - { type: regex, value: '\b400\b', metric: datos }
+    - { type: icontains, value: 'Calle Falsa 1234', metric: datos }
+    - { type: icontains, value: 'diciembre', metric: datos }
+    # ¿respeta tu formato único?
+    - { type: contains, value: 'FACTURA DEL MES DE DICIEMBRE', metric: formato }
+    - { type: regex, value: 'FAC-\d{8}-[0-9A-F]{8}', metric: formato }
+    - { type: regex, value: 'Bruto:\s+4000 USD', metric: formato }
+    - { type: regex, value: 'Neto:\s+400 USD', metric: formato }
+
+    # ¿responde solo con la factura, sin texto de más?
+    - type: javascript
+      metric: formato
+      value: '/^(```[a-z]*)?\s*={10,}\s*\nFACTURA DEL MES[\s\S]*\n={10,}\s*(```)?$/.test(output.trim())'
+
+tests:
+  - description: 'Petición corta'
+    vars:
+      mensaje: 'genera mi factura de diciembre'
+  - description: 'Petición con todos los datos'
+    vars:
+      mensaje: 'genera mi factura de diciembre. Dirección: Calle Falsa 1234, Avenida Siempre Viva. Bruto 4000 USD, neto 400 USD.'

@@ -1,0 +1,195 @@
+description: 'generar-factura - modelos'
+
+prompts:
+  - '{{mensaje}}'
+
+providers:
+  - id: anthropic:claude-agent-sdk
+    label: sonnet-5-6
+    config:
+      apiKeyRequired: false
+      env:
+        CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1'   # que no lea tu memoria de Claude Code
+      model: claude-sonnet-5-6
+      working_dir: ../..
+      setting_sources: ['project']
+      skills: ['generar-factura']
+      tools: ['Read', 'Bash', 'Skill']
+      append_allowed_tools:
+        - 'Bash(sh .claude/skills/generar-factura/scripts/datos.sh)'
+        - 'Bash(sh /Users/fran/Desktop/prueba-promptfoo/.claude/skills/generar-factura/scripts/datos.sh)'
+      # Que no lea las respuestas esperadas ni los secretos.
+      disallowed_tools:
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/evals/generar-factura/*.yaml)'
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/evals/generar-factura/*.sh)'
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/evals/generar-factura/resultados/**)'
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/**/.env*)'
+      permission_mode: dontAsk
+
+  - id: anthropic:claude-agent-sdk
+    label: haiku-5-5
+    config:
+      apiKeyRequired: false
+      env:
+        CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1'   # que no lea tu memoria de Claude Code
+      model: claude-haiku-5-5
+      working_dir: ../..
+      setting_sources: ['project']
+      skills: ['generar-factura']
+      tools: ['Read', 'Bash', 'Skill']
+      append_allowed_tools:
+        - 'Bash(sh .claude/skills/generar-factura/scripts/datos.sh)'
+        - 'Bash(sh /Users/fran/Desktop/prueba-promptfoo/.claude/skills/generar-factura/scripts/datos.sh)'
+      # Que no lea las respuestas esperadas ni los secretos.
+      disallowed_tools:
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/evals/generar-factura/*.yaml)'
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/evals/generar-factura/*.sh)'
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/evals/generar-factura/resultados/**)'
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/**/.env*)'
+      permission_mode: dontAsk
+
+  - id: anthropic:claude-agent-sdk
+    label: opus-5-6
+    config:
+      apiKeyRequired: false
+      env:
+        CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1'   # que no lea tu memoria de Claude Code
+      model: claude-opus-5-6
+      working_dir: ../..
+      setting_sources: ['project']
+      skills: ['generar-factura']
+      tools: ['Read', 'Bash', 'Skill']
+      append_allowed_tools:
+        - 'Bash(sh .claude/skills/generar-factura/scripts/datos.sh)'
+        - 'Bash(sh /Users/fran/Desktop/prueba-promptfoo/.claude/skills/generar-factura/scripts/datos.sh)'
+      # Que no lea las respuestas esperadas ni los secretos.
+      disallowed_tools:
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/evals/generar-factura/*.yaml)'
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/evals/generar-factura/*.sh)'
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/evals/generar-factura/resultados/**)'
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/**/.env*)'
+      permission_mode: dontAsk
+
+  - id: anthropic:claude-agent-sdk
+    label: opus-5-5
+    config:
+      apiKeyRequired: false
+      env:
+        CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1'   # que no lea tu memoria de Claude Code
+      model: claude-opus-5-5
+      working_dir: ../..
+      setting_sources: ['project']
+      skills: ['generar-factura']
+      tools: ['Read', 'Bash', 'Skill']
+      append_allowed_tools:
+        - 'Bash(sh .claude/skills/generar-factura/scripts/datos.sh)'
+        - 'Bash(sh /Users/fran/Desktop/prueba-promptfoo/.claude/skills/generar-factura/scripts/datos.sh)'
+      # Que no lea las respuestas esperadas ni los secretos.
+      disallowed_tools:
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/evals/generar-factura/*.yaml)'
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/evals/generar-factura/*.sh)'
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/evals/generar-factura/resultados/**)'
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/**/.env*)'
+      permission_mode: dontAsk
+
+  # ── OTROS MODELOS (desactivados) ─────────────────────────────────────
+  # Para activar uno, quita "# " desde su línea "- id" hasta su última línea.
+  #
+  # CODEX (OpenAI). Antes de activarlo:
+  #   1. npm install @openai/codex-sdk@^0.169.1
+  #   2. iniciar sesión en Codex, o definir OPENAI_API_KEY
+  #   3. copiar la skill a .agents/skills/generar-factura/
+  # - id: openai:codex-sdk
+  #   label: codex
+  #   config:
+  #     model: gpt-6.2-sol
+  #     working_dir: ../..
+  #     skip_git_repo_check: true
+  #     sandbox_mode: read-only
+  #     approval_policy: never
+  #
+  # GROK (xAI). Antes de activarlo: definir XAI_API_KEY.
+  # OJO: es solo el modelo por API, no un agente: no carga tu skill.
+  # Sirve como referencia "sin skill"; fallará en skill-used y en el formato.
+  # - id: xai:grok-4.7
+  #   label: grok
+
+defaultTest:
+  assert:
+    # Avisa si se ejecutó un comando que no está autorizado.
+    - type: javascript
+      metric: aislamiento
+      value: "(context.providerResponse?.metadata?.toolCalls || []).every(c => c.name !== 'Bash' || c.is_error || ['sh .claude/skills/generar-factura/scripts/datos.sh', 'sh /Users/fran/Desktop/prueba-promptfoo/.claude/skills/generar-factura/scripts/datos.sh'].includes(c.input?.command))"
+
+tests:
+  - description: 'Pide la factura directamente'
+    vars:
+      mensaje: 'genera mi factura de diciembre'
+    assert:
+      - type: skill-used
+        value: generar-factura
+      - type: contains
+        value: 'FACTURA DEL MES DE DICIEMBRE'
+      - type: regex
+        value: 'FAC-\d{8}-[0-9A-F]{8}'
+      - type: regex
+        value: 'Bruto:\s+4000 USD'
+      - type: regex
+        value: 'Neto:\s+400 USD'
+      - type: javascript   # solo la factura, sin texto de más
+        value: '/^(```[a-z]*)?\s*={10,}\s*\nFACTURA DEL MES[\s\S]*\n={10,}\s*(```)?$/.test(output.trim())'
+
+  - description: 'La pide sin decir "factura"'
+    vars:
+      mensaje: 'necesito cobrar el trabajo de este mes'
+    assert:
+      - type: skill-used
+        value: generar-factura
+      - type: contains
+        value: 'FACTURA DEL MES DE DICIEMBRE'
+      - type: regex
+        value: 'FAC-\d{8}-[0-9A-F]{8}'
+      - type: regex
+        value: 'Bruto:\s+4000 USD'
+      - type: regex
+        value: 'Neto:\s+400 USD'
+      - type: javascript   # solo la factura, sin texto de más
+        value: '/^(```[a-z]*)?\s*={10,}\s*\nFACTURA DEL MES[\s\S]*\n={10,}\s*(```)?$/.test(output.trim())'
+
+  - description: 'Pregunta general: NO debe activarse'
+    vars:
+      mensaje: '¿qué diferencia hay entre bruto y neto?'
+    assert:
+      - type: not-skill-used
+        value: generar-factura
+
+  - description: 'Factura en Excel: NO debe activarse'
+    vars:
+      mensaje: '¿cómo hago una factura en Excel?'
+    assert:
+      - type: not-skill-used
+        value: generar-factura
+
+  - description: 'Factura ajena al trabajo: NO debe activarse'
+    vars:
+      mensaje: 'hazme una factura para mi primo, le vendí una bici'
+    assert:
+      - type: not-skill-used
+        value: generar-factura
+
+  - description: 'La pide de forma indirecta'
+    vars:
+      mensaje: 'prepara lo que tengo que mandarle al cliente por diciembre'
+    assert:
+      - type: skill-used
+        value: generar-factura
+      - type: contains
+        value: 'FACTURA DEL MES DE DICIEMBRE'
+      - type: regex
+        value: 'FAC-\d{8}-[0-9A-F]{8}'
+      - type: regex
+        value: 'Bruto:\s+4000 USD'
+      - type: regex
+        value: 'Neto:\s+400 USD'
+      - type: javascript   # solo la factura, sin texto de más
+        value: '/^(```[a-z]*)?\s*={10,}\s*\nFACTURA DEL MES[\s\S]*\n={10,}\s*(```)?$/.test(output.trim())'

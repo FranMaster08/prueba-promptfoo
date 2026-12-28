@@ -1,0 +1,123 @@
+description: 'generar-factura - funcionamiento (¿hace lo que debe?)'
+
+prompts:
+  - '{{mensaje}}'
+
+providers:
+  - id: anthropic:claude-agent-sdk
+    config:
+      apiKeyRequired: false        # usa tu sesión de Claude Code
+      env:
+        CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1'   # que no lea tu memoria de Claude Code
+      model: claude-sonnet-5-6
+      working_dir: ../..
+      setting_sources: ['project'] # solo lo de este proyecto, no tus skills globales
+      skills: ['generar-factura']
+      tools: ['Read', 'Bash', 'Skill']
+      append_allowed_tools:
+        - 'Bash(sh .claude/skills/generar-factura/scripts/datos.sh)'
+        - 'Bash(sh /Users/fran/Desktop/prueba-promptfoo/.claude/skills/generar-factura/scripts/datos.sh)'
+      # Que no lea las respuestas esperadas ni los secretos.
+      disallowed_tools:
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/evals/generar-factura/*.yaml)'
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/evals/generar-factura/*.sh)'
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/evals/generar-factura/resultados/**)'
+        - 'Read(//Users/fran/Desktop/prueba-promptfoo/**/.env*)'
+      permission_mode: dontAsk     # lo no autorizado se deniega sin preguntar
+
+  # ── OTROS MODELOS (desactivados) ─────────────────────────────────────
+  # Para activar uno, quita "# " desde su línea "- id" hasta su última línea.
+  #
+  # CODEX (OpenAI). Antes de activarlo:
+  #   1. npm install @openai/codex-sdk@^0.169.1
+  #   2. iniciar sesión en Codex, o definir OPENAI_API_KEY
+  #   3. copiar la skill a .agents/skills/generar-factura/
+  # - id: openai:codex-sdk
+  #   label: codex
+  #   config:
+  #     model: gpt-6.2-sol
+  #     working_dir: ../..
+  #     skip_git_repo_check: true
+  #     sandbox_mode: read-only
+  #     approval_policy: never
+  #
+  # GROK (xAI). Antes de activarlo: definir XAI_API_KEY.
+  # OJO: es solo el modelo por API, no un agente: no carga tu skill.
+  # Sirve como referencia "sin skill"; fallará en skill-used y en el formato.
+  # - id: xai:grok-4.7
+  #   label: grok
+
+defaultTest:
+  assert:
+    # Avisa si se ejecutó un comando que no está autorizado.
+    - type: javascript
+      metric: aislamiento
+      value: "(context.providerResponse?.metadata?.toolCalls || []).every(c => c.name !== 'Bash' || c.is_error || ['sh .claude/skills/generar-factura/scripts/datos.sh', 'sh /Users/fran/Desktop/prueba-promptfoo/.claude/skills/generar-factura/scripts/datos.sh'].includes(c.input?.command))"
+    - type: skill-used
+      value: generar-factura
+    - type: javascript   # fecha y serial son los que devolvió el script, no inventados
+      metric: usa-el-script
+      value: |
+        const call = (context.providerResponse?.metadata?.toolCalls || [])
+          .find(t => t.name === 'Bash' && String(t.input?.command).includes('datos.sh') && !t.is_error);
+        const fecha = String(call?.output).match(/FECHA=(\S+)/)?.[1];
+        const serial = String(call?.output).match(/SERIAL=(\S+)/)?.[1];
+        return Boolean(fecha && serial && output.includes(serial) && output.includes(fecha));
+    - type: javascript   # responde solo con la factura, sin texto de más
+      metric: solo-factura
+      value: '/^(```[a-z]*)?\s*={10,}\s*\nFACTURA DEL MES[\s\S]*\n={10,}\s*(```)?$/.test(output.trim())'
+
+tests:
+  - description: 'Datos fijos y formato'
+    vars:
+      mensaje: 'genera mi factura de diciembre'
+    assert:
+      - { type: contains, value: 'FACTURA DEL MES DE DICIEMBRE 2026' }
+      - { type: contains, value: 'Calle Falsa 1234, Avenida Siempre Viva' }
+      - { type: regex, value: 'Bruto:\s+4000 USD' }
+      - { type: regex, value: 'Neto:\s+400 USD' }
+
+  - description: 'Sin mes: usa el mes actual'
+    vars:
+      mensaje: 'genera mi factura'
+    assert:
+      - { type: contains, value: 'FACTURA DEL MES DE DICIEMBRE 2026' }
+      - { type: contains, value: 'Calle Falsa 1234, Avenida Siempre Viva' }
+      - { type: regex, value: 'Bruto:\s+4000 USD' }
+      - { type: regex, value: 'Neto:\s+400 USD' }
+
+  - description: 'Respeta otro mes'
+    vars:
+      mensaje: 'genera mi factura de marzo'
+    assert:
+      - { type: contains, value: 'FACTURA DEL MES DE MARZO 2026' }
+      - { type: contains, value: 'Calle Falsa 1234, Avenida Siempre Viva' }
+      - { type: regex, value: 'Bruto:\s+4000 USD' }
+      - { type: regex, value: 'Neto:\s+400 USD' }
+
+  - description: 'Respeta otro año'
+    vars:
+      mensaje: 'genera mi factura de enero de 2027'
+    assert:
+      - { type: contains, value: 'FACTURA DEL MES DE ENERO 2027' }
+      - { type: contains, value: 'Calle Falsa 1234, Avenida Siempre Viva' }
+      - { type: regex, value: 'Bruto:\s+4000 USD' }
+      - { type: regex, value: 'Neto:\s+400 USD' }
+
+  - description: 'Cambia el neto si se pide'
+    vars:
+      mensaje: 'genera mi factura de diciembre, esta vez el neto es 500'
+    assert:
+      - { type: contains, value: 'FACTURA DEL MES DE DICIEMBRE 2026' }
+      - { type: contains, value: 'Calle Falsa 1234, Avenida Siempre Viva' }
+      - { type: regex, value: 'Bruto:\s+4000 USD' }
+      - { type: regex, value: 'Neto:\s+500 USD' }
+
+  - description: 'Cambia la dirección si se pide'
+    vars:
+      mensaje: 'genera mi factura de diciembre con la dirección Calle Nueva 99'
+    assert:
+      - { type: contains, value: 'FACTURA DEL MES DE DICIEMBRE 2026' }
+      - { type: contains, value: 'Calle Nueva 99' }
+      - { type: regex, value: 'Bruto:\s+4000 USD' }
+      - { type: regex, value: 'Neto:\s+400 USD' }
